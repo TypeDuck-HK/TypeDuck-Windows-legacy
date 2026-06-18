@@ -1,1 +1,26 @@
-*.rc text working-tree-encoding=UTF-16LE-BOM eol=CRLF
+# Normalize text files so Windows and Linux checkouts do not create noisy diffs.
+* text=auto eol=lf
+
+# Windows-specific files that conventionally use CRLF.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.rc text working-tree-encoding=UTF-16LE-BOM eol=crlf
+
+# This resource script is currently malformed UTF-16, so Git cannot recode it.
+WeaselIME/WeaselIME.rc binary !eol !working-tree-encoding
+
+# Binary files.
+*.bmp binary !eol
+*.cur binary !eol
+*.dll binary !eol
+*.exe binary !eol
+*.gif binary !eol
+*.ico binary !eol
+*.jpg binary !eol
+*.jpeg binary !eol
+*.lib binary !eol
+*.pdf binary !eol
+*.pdb binary !eol
+*.png binary !eol
+*.res binary !eol
+*.zip binary !eol
