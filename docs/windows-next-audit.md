@@ -6,12 +6,12 @@ This audit decides what to reuse from the existing TypeDuck-Windows codebase bef
 
 ## Current Evidence
 
-The current `dev` tree can be built, packaged, registered, and smoke-tested far enough to separate engine readiness from frontend readiness:
+The current `dev` tree can be built, packaged, registered, and smoke-tested far enough to separate Yune generation readiness from the interactive frontend consumption path:
 
 - Current Yune package copied into the existing Windows build slots: `include/rime*.h`, `include/rime_typeduck_profile_api.h`, `lib/rime.lib`, `output/rime.dll`.
 - Explicit x64 MSBuild passed for `weasel.sln`, `RimeWithWeasel`, `WeaselIPCServer`, `WeaselServer`, `WeaselDeployer`, and `test/TestWeaselIPC`.
 - Missing x86 Boost stage libraries were built locally, then the Win32 `WeaselTSF` and `WeaselIME` Traditional artifacts built successfully.
-- `TypeDuckServer.exe` + `TestTypeDuckIPC.exe /console` reached Yune through IPC after first-run schema deployment. The smoke typed `ngohaig`, reported `status.schema_id=jyut6ping3`, and returned Cantonese candidate data.
+- `TypeDuckServer.exe` + `TestTypeDuckIPC.exe /console` reached Yune through IPC after first-run schema deployment. The smoke typed `ngohaig`, reported `status.schema_id=jyut6ping3`, and returned Cantonese candidate data. This proves the server can generate candidate data from Yune; it does not prove the native candidate UI consumes Yune candidate structs/comments correctly.
 - The normal setup/deployer path registered the IME successfully after explicit approval.
 - The real interactive Notepad TSF smoke did not pass. Notepad hung and Windows recorded `TypeDuckServer.exe` crashes in `ntdll.dll` (`0xc0000374`, heap corruption) and `DWrite.dll` (`0xc0000005`).
 - The test registration was cleaned up after the failed smoke. One leftover `C:\Windows\System32\TypeDuck.dll.old.0` backup remains scheduled for deletion by Windows on reboot.
@@ -26,8 +26,8 @@ Evidence folder: `docs/evidence/p2-win01-phase0a-2026-06-21/`.
 | `WeaselIPC` | wrap temporarily | Existing TSF/client code already speaks this IPC protocol; current Yune-backed server smoke passed through it. | Keep for first dogfood. Later replace or version it only after YuneHost contract tests exist. |
 | `WeaselIPCServer` | wrap temporarily | Existing named-pipe server works, but it hides startup failures and waits behind first-run deployment. The non-invasive smoke passed through it. | Keep initially; add readiness/logging if it remains in product code. |
 | `WeaselServer` | wrap temporarily | It hosts the IPC server, tray menu, native candidate UI, and `RimeWithWeaselHandler`. Current x64 server can load Yune, but the interactive TSF smoke crashed in the native UI/server path. | Keep for Phase 0 debugging. Split engine hosting out into YuneHost only after the crash path is understood or isolated. |
-| `RimeWithWeasel` | wrap temporarily | It is the current compatibility adapter from the Weasel frontend to a Rime-shaped engine. It is too broad to be the long-term Yune host boundary. | Use as reference for session/status/context behavior; replace with a narrow YuneHost layer. |
-| `WeaselUI` | reference now | It contains candidate-window rendering, positioning, dictionary panel, and TypeDuck layout lessons, but carries old rendering and layout debt. The `DWrite.dll` crash makes this a suspect area until proven otherwise. | Mine positioning and feature behavior. Do not preserve the old UI architecture by default. |
+| `RimeWithWeasel` | wrap temporarily | It is the current compatibility adapter from the Weasel frontend to a Rime-shaped engine. The interactive crash may still be at this Yune/frontend boundary if candidate layout, ownership, or comment bytes differ from what the fork frontend expects. | Use as reference for session/status/context behavior; add boundary tests before replacing it with a narrow YuneHost layer. |
+| `WeaselUI` | reference now | It contains candidate-window rendering, positioning, dictionary panel, and TypeDuck layout lessons, but carries old rendering and layout debt. The `DWrite.dll` crash makes this a suspect area, but only after candidate struct/comment compatibility is ruled out. | Mine positioning and feature behavior. Do not preserve the old UI architecture by default. |
 | `WeaselDeployer` | wrap temporarily | It owns deploy/settings/about/dictionary UI and is needed by the current setup path. It needed a small Yune ABI compatibility fix for fork-only config list APIs. | Keep only for Phase 0. Move settings/dictionary/debug UI to the new settings surface if WebView2 proves acceptable. |
 | `WeaselSetup` | wrap temporarily | It registered the current IME path successfully, but uninstall left state that required targeted cleanup and one pending reboot deletion. | Use for Phase 0 evidence only. Reassess installer technology after the repo/process decision. |
 | `output/install.nsi` | reference now | It documents packaging and install lifecycle behavior, but generated output paths are fragile. | Use as install behavior reference; do not treat `output/` as source architecture. |
@@ -45,7 +45,8 @@ Evidence folder: `docs/evidence/p2-win01-phase0a-2026-06-21/`.
 - Current build inputs assume legacy dependencies. Missing x86 Boost was recoverable by building the needed Boost libraries locally, and the bundled WinSparkle library/DLL is x86, so x64 server builds required the x64 WinSparkle artifact from prior evidence.
 - First-run Yune deployment can delay IPC readiness. A production host needs explicit readiness status and logs.
 - `output/data` is not ignored. For Phase 0 smoke, schema data was staged in a temporary Yune target folder instead of copying it into the Windows repo.
-- The current Windows frontend is not ready for product dogfooding: real TSF activation in Notepad exposed a server/native UI crash before text could be committed.
+- The current Windows frontend is not ready for product dogfooding: real TSF activation in Notepad exposed a crash before text could be committed.
+- The crash must be treated as a Yune/frontend boundary problem until proven otherwise. IPC console success proves candidate generation, not native rendering/consumption of Yune's `RimeCandidate` layout or rich comment bytes.
 - The current installer/deployer path can register the IME, but cleanup is not robust enough to trust for repeated development loops without explicit verification.
 
 ## Phase 0A Blocker
@@ -56,3 +57,13 @@ The remaining acceptance proof is still the interactive TSF smoke:
 - Repeat in a Chromium/WebView-like text field after Notepad passes.
 
 This no longer blocks on approval; approval was granted and the setup path ran. It now blocks on debugging or isolating the `TypeDuckServer.exe` crash path observed during the real TSF smoke.
+
+## Required Boundary Diagnosis
+
+Do these before any YuneHost or WebView2 product spike:
+
+- Run `TypeDuckServer.exe` under PageHeap/Application Verifier, for example with `gflags /p /enable TypeDuckServer.exe /full`, and capture the first corrupting allocation/free stack.
+- Confirm the frontend strides and owns the candidate array according to the exact `RimeCandidate` layout exported by the packaged Yune headers.
+- Diff the `ngohaig` candidate text/comment bytes emitted by Yune against the TypeDuck `librime` fork oracle for the same input, especially rich dictionary-panel comments using control bytes.
+- If candidate layout or comment bytes differ in a way the renderer cannot consume, classify the issue as a Yune-profile compatibility or contract bug, not old frontend debt.
+- Only after those checks pass should the remaining crash be attributed to pure WeaselUI/DirectWrite debt.

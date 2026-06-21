@@ -8,7 +8,7 @@ Do not create a fresh repository yet.
 
 Keep working in `TypeDuck-Windows` on `dev` for Phase 0 and the first Yune-backed TSF dogfood. Treat the current repo as the discovery and proof harness.
 
-The current state is not ready for a fresh YuneHost/WebView2 product spike. Phase 0A found that the existing IME can register and the server IPC path can reach Yune, but the real Notepad TSF path hangs/crashes in the existing frontend/server path. Fix or isolate that blocker first, then review the repo decision again before writing new product layers.
+The current state is not ready for a fresh YuneHost/WebView2 product spike. Phase 0A found that the existing IME can register and the server IPC path can reach Yune, but the real Notepad TSF path hangs/crashes while consuming/rendering Yune-backed candidates. Diagnose the Yune/frontend boundary first, then review the repo decision again before writing new product layers.
 
 ## Rationale
 
@@ -17,6 +17,7 @@ The current state is not ready for a fresh YuneHost/WebView2 product spike. Phas
 - The repo is now the fastest place to reproduce the interactive crash because it contains the exact TSF, server, candidate UI, and setup path that failed.
 - A fresh repo before TSF proof would force us to rediscover Windows IME registration and TSF lifecycle behavior before we know which pieces actually need to survive.
 - The old architecture is not the target. Keeping this repo now is a risk-reduction move, not a promise to preserve every module.
+- The repo decision must be re-evaluated immediately after the first passing interactive Notepad smoke. That is the natural point where TSF, IPC, installer, server, and candidate-rendering survival value is known.
 
 ## What Carries Forward
 
@@ -50,6 +51,8 @@ Rewrite or replace for the Yune-first product:
 - old integration branch cleanup plans as execution truth for the Yune product
 
 ## Fresh Repo Trigger
+
+Re-evaluate the repo decision immediately after the first passing interactive Notepad smoke.
 
 Create a fresh Yune-first Windows repo only if, after the Phase 0A blocker is resolved or explicitly abandoned with reviewer approval, at least one of these is true:
 

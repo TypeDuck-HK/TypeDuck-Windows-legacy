@@ -8,7 +8,7 @@ Use a shared Yune-backed host process with a narrow IPC/client contract first.
 
 Do not embed Yune directly inside the TSF DLL for the first dogfood. Do not create a broad browser-to-engine bridge. Keep candidate windows and inline composition native.
 
-Do not start real YuneHost or WebView2 product code until Phase 0A's interactive TSF blocker is reviewed. The non-invasive IPC path is good, but the Notepad TSF path currently hangs/crashes in the existing Windows frontend.
+Do not start real YuneHost or WebView2 product code until Phase 0A's interactive TSF blocker is reviewed and localized. The non-invasive IPC path is good, but the Notepad TSF path currently hangs/crashes while consuming and rendering Yune-backed candidate data.
 
 ## Process Shape
 
@@ -43,7 +43,7 @@ Settings surface
 
 - The current TypeDuck-Windows frontend already separates TSF clients from the server through IPC.
 - The Phase 0A non-invasive smoke proved that the existing server path can load Yune and return `jyut6ping3` candidates through IPC.
-- The Phase 0A interactive Notepad smoke proved the old frontend still has a native crash/hang path that must be fixed or isolated before dogfood.
+- The Phase 0A interactive Notepad smoke proved the old frontend or Yune/frontend boundary still has a crash/hang path that must be fixed or isolated before dogfood.
 - A shared host isolates the engine from TSF COM lifetime, process bitness, and host-app instability.
 - A host process gives us a natural place for readiness, diagnostics, learning policy, sensitive-context suppression, and future default-off AI staging.
 - Keeping candidate UI native avoids coupling real-time composition to WebView2 or browser timing.
@@ -93,13 +93,14 @@ Current evidence supports this process model but does not clear it for implement
 - Yune package load and server IPC passed.
 - IME registration passed through the existing setup/deployer path.
 - Real Notepad TSF activation failed with a Notepad hang plus `TypeDuckServer.exe` crashes in `ntdll.dll` and `DWrite.dll`.
-- The next execution slice is to debug that crash path or isolate enough of the native UI/server path to complete the interactive TSF smoke.
+- The next execution slice is boundary diagnosis: use PageHeap/Application Verifier, verify `RimeCandidate` layout consumption, and diff Yune candidate/comment bytes against the TypeDuck `librime` fork oracle before attributing the crash to old UI debt.
 
 ## Exit Criteria For This Model
 
 Proceed past Phase 0 only when:
 
 - the interactive TSF smoke proves the current frontend can type through Yune without crashing or hanging
+- the candidate struct/comment boundary is either fixed or explicitly ruled out as the crash cause
 - the audit and repo decision are reviewed
 - a console/test harness can exercise the YuneHost contract without TSF
 - the host contract preserves deterministic behavior and ABI stability

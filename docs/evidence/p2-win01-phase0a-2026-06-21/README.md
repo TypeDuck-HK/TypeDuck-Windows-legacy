@@ -98,7 +98,7 @@ The real interactive Notepad TSF smoke failed:
   - `DWrite.dll`, exception `0xc0000005`
 - Windows event evidence also records a Notepad `MoAppHang`.
 
-This is a Windows frontend/server blocker, not a Yune engine IPC blocker. The non-invasive IPC path reached Yune and returned Cantonese candidates.
+The non-invasive IPC path reached Yune and returned Cantonese candidates, so candidate generation works through the server IPC path. The failing path is interactive consumption/rendering of those candidates; candidate struct layout, ownership, and rich comment bytes must be ruled out before this is classified as pure frontend rendering debt.
 
 ## Cleanup
 
