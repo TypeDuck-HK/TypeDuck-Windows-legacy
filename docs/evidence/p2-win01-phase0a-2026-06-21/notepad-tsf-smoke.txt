@@ -1,0 +1,8 @@
+result=blocked
+attempt=activate TypeDuck TSF profile, open Notepad, type ngohaig, and capture committed text
+observed=Notepad became unresponsive before text could be committed or captured
+clipboard=
+screenshot=C:\Users\laubonghaudoi\Documents\GitHub\TypeDuck-Windows\docs\evidence\p2-win01-phase0a-2026-06-21\notepad-tsf-smoke.png
+notepad_pid=18808
+event_log=notepad-tsf-smoke-windows-events.txt
+primary_failure=TypeDuckServer.exe crashes in ntdll.dll 0xc0000374 and DWrite.dll 0xc0000005; Notepad MoAppHang

@@ -1,0 +1,167 @@
+﻿
+
+TimeCreated      : 2026/6/21 14:27:43
+ProviderName     : Windows Error Reporting
+Id               : 1001
+LevelDisplayName : Information
+Message          : Fault bucket 1807612999038177375, type 4
+                   Event Name: APPCRASH
+                   Response: Not available
+                   Cab Id: 0
+                   
+                   Problem signature:
+                   P1: TypeDuckServer.exe
+                   P2: 1.1.4.0
+                   P3: 6a3851eb
+                   P4: DWrite.dll
+                   P5: 10.0.26100.8521
+                   P6: a8e20995
+                   P7: c0000005
+                   P8: 000000000002fb1b
+                   P9: 
+                   P10: 
+                   
+                   Attached files:
+                   \\?\C:\ProgramData\Microsoft\Windows\WER\Temp\WER.344eb4ae-ca60-4393-a902-e1c22a29c8a6.tmp.dmp
+                   \\?\C:\ProgramData\Microsoft\Windows\WER\Temp\WER.7b423c86-f7bd-43ac-9e01-0fe63b71e4c5.tmp.WERIntern
+                   alMetadata.xml
+                   \\?\C:\ProgramData\Microsoft\Windows\WER\Temp\WER.ed1e77ad-23d0-4bd1-a604-05c20212345a.tmp.csv
+                   \\?\C:\ProgramData\Microsoft\Windows\WER\Temp\WER.e2002e26-4552-49f7-a378-183e9cd50d8e.tmp.txt
+                   \\?\C:\ProgramData\Microsoft\Windows\WER\Temp\WER.8d57fcf1-1e59-4c2d-8262-98a062810446.tmp.xml
+                   
+                   These files may be available here:
+                   \\?\C:\ProgramData\Microsoft\Windows\WER\ReportArchive\AppCrash_TypeDuckServer.e_ef1b5df0f074136bec2
+                   8d195fd80f2f86abd6fc_54e2e4d0_a07ceab1-1320-4f32-af99-4665457e13fa
+                   
+                   Analysis symbol: 
+                   Rechecking for solution: 0
+                   Report Id: 4b92a29b-4174-421d-89b7-5aec8110631d
+                   Report Status: 268435456
+                   Hashed bucket: 56f8aabcaa7c772cd915ee720b0c905f
+                   Cab Guid: 0
+
+TimeCreated      : 2026/6/21 14:27:42
+ProviderName     : Application Error
+Id               : 1000
+LevelDisplayName : Error
+Message          : Faulting application name: TypeDuckServer.exe, version: 1.1.4.0, time stamp: 0x6a3851eb
+                   Faulting module name: DWrite.dll, version: 10.0.26100.8521, time stamp: 0xa8e20995
+                   Exception code: 0xc0000005
+                   Fault offset: 0x000000000002fb1b
+                   Faulting process id: 0x54C0
+                   Faulting application start time: 0x1DD01C4A7F8A983
+                   Faulting application path: C:\Users\laubonghaudoi\Documents\GitHub\yune\target\p2-win-phase0a-smoke\
+                   20260621-140757-current-build\output\TypeDuckServer.exe
+                   Faulting module path: C:\Windows\SYSTEM32\DWrite.dll
+                   Report Id: 4b92a29b-4174-421d-89b7-5aec8110631d
+                   Faulting package full name: 
+                   Faulting package-relative application ID: 
+
+TimeCreated      : 2026/6/21 14:26:43
+ProviderName     : Windows Error Reporting
+Id               : 1001
+LevelDisplayName : Information
+Message          : Fault bucket 2056529319107131496, type 4
+                   Event Name: APPCRASH
+                   Response: Not available
+                   Cab Id: 0
+                   
+                   Problem signature:
+                   P1: TypeDuckServer.exe
+                   P2: 1.1.4.0
+                   P3: 6a3851eb
+                   P4: StackHash_db2b
+                   P5: 10.0.26100.8521
+                   P6: ccc028d4
+                   P7: c0000374
+                   P8: PCH_BA_FROM_ntdll+0x0000000000160BC4
+                   P9: 
+                   P10: 
+                   
+                   Attached files:
+                   \\?\C:\ProgramData\Microsoft\Windows\WER\Temp\WER.639f0d90-ff11-4eca-96d9-0fe1a52eff40.tmp.dmp
+                   \\?\C:\ProgramData\Microsoft\Windows\WER\Temp\WER.cc30d018-4232-4f21-9585-e0c25c8c3bdb.tmp.WERIntern
+                   alMetadata.xml
+                   \\?\C:\ProgramData\Microsoft\Windows\WER\Temp\WER.c5147c9f-bb5a-41b6-ae64-c78169af019c.tmp.csv
+                   \\?\C:\ProgramData\Microsoft\Windows\WER\Temp\WER.5054539d-5413-4c5d-8bad-70de81e8a029.tmp.txt
+                   \\?\C:\ProgramData\Microsoft\Windows\WER\Temp\WER.043012e5-3938-4c7f-ae18-32f41817278f.tmp.xml
+                   
+                   These files may be available here:
+                   \\?\C:\ProgramData\Microsoft\Windows\WER\ReportArchive\AppCrash_TypeDuckServer.e_ade1465de466e6f6e59
+                   7aeb5828a54afc726c434_54e2e4d0_1cd2d18f-276c-4931-a767-845c5afe5d05
+                   
+                   Analysis symbol: 
+                   Rechecking for solution: 0
+                   Report Id: 713c0d22-b2df-4954-ba96-499942a6e1bf
+                   Report Status: 268435456
+                   Hashed bucket: e2d22147e307c3e3bc8a42850f8e7868
+                   Cab Guid: 0
+
+TimeCreated      : 2026/6/21 14:26:39
+ProviderName     : Application Error
+Id               : 1000
+LevelDisplayName : Error
+Message          : Faulting application name: TypeDuckServer.exe, version: 1.1.4.0, time stamp: 0x6a3851eb
+                   Faulting module name: ntdll.dll, version: 10.0.26100.8521, time stamp: 0xccc028d4
+                   Exception code: 0xc0000374
+                   Fault offset: 0x0000000000112265
+                   Faulting process id: 0x81C4
+                   Faulting application start time: 0x1DD01C44B965EAD
+                   Faulting application path: C:\Users\laubonghaudoi\Documents\GitHub\yune\target\p2-win-phase0a-smoke\
+                   20260621-140757-current-build\output\TypeDuckServer.exe
+                   Faulting module path: C:\Windows\SYSTEM32\ntdll.dll
+                   Report Id: 713c0d22-b2df-4954-ba96-499942a6e1bf
+                   Faulting package full name: 
+                   Faulting package-relative application ID: 
+
+TimeCreated      : 2026/6/21 14:26:38
+ProviderName     : Application Hang
+Id               : 1002
+LevelDisplayName : Error
+Message          : The program Notepad.exe version 11.2604.5.0 stopped interacting with Windows and was closed. To see 
+                   if more information about the problem is available, check the problem history in the Security and Ma
+                   intenance control panel.
+                   
+
+TimeCreated      : 2026/6/21 14:26:38
+ProviderName     : Windows Error Reporting
+Id               : 1001
+LevelDisplayName : Information
+Message          : Fault bucket , type 0
+                   Event Name: MoAppHang
+                   Response: Not available
+                   Cab Id: 0
+                   
+                   Problem signature:
+                   P1: Microsoft.WindowsNotepad_11.2604.5.0_x64__8wekyb3d8bbwe
+                   P2: praid:App
+                   P3: 11.2604.5.0
+                   P4: 69fb690d
+                   P5: b678
+                   P6: 134217728
+                   P7: 
+                   P8: 
+                   P9: 
+                   P10: 
+                   
+                   Attached files:
+                   \\?\C:\ProgramData\Microsoft\Windows\WER\Temp\WER.b070014f-cbe4-4d75-9253-a757a07a559c.tmp.WERIntern
+                   alMetadata.xml
+                   \\?\C:\ProgramData\Microsoft\Windows\WER\Temp\WER.b1b45d20-9a3b-43df-80fc-977b629f643f.tmp.csv
+                   \\?\C:\ProgramData\Microsoft\Windows\WER\Temp\WER.0061117d-cda3-4685-947b-69e66c2ac876.tmp.txt
+                   \\?\C:\Users\laubonghaudoi\AppData\Local\Temp\WER.a35dd137-7d81-452f-a449-69eb4e1d9a97.tmp.appcompat
+                   .txt
+                   \\?\C:\ProgramData\Microsoft\Windows\WER\Temp\WER.541036ef-25ec-47c5-96ff-f170dad956c0.tmp.xml
+                   
+                   These files may be available here:
+                   NULL
+                   
+                   Analysis symbol: 
+                   Rechecking for solution: 0
+                   Report Id: b330ba71-d50e-4eaf-8914-1aa516c77cac
+                   Report Status: 97
+                   Hashed bucket: 
+                   Cab Guid: 0
+
+
+

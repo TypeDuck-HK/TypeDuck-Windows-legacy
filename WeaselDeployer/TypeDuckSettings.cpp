@@ -1,5 +1,6 @@
 ﻿#include "stdafx.h"
 #include "TypeDuckSettings.h"
+#include <rime_typeduck_profile_api.h>
 
 #define PAGE_SIZE_KEY "menu/page_size"
 #define DISPLAY_LANGUAGES_KEY "typeduck/display_languages"
@@ -19,6 +20,15 @@
 #define DISABLE_SENTENCE_VALUE "common:/disable_sentence"
 #define DISABLE_LEARNING_VALUE "common:/disable_learning"
 #define USE_CANGJIE3_VALUE "common:/use_cangjie3"
+
+namespace {
+Bool ConfigListAppendString(RimeConfig* config, const char* key, const char* value)
+{
+	RimeTypeDuckProfileApi* typeduck_api = rime_get_typeduck_profile_api();
+	return typeduck_api && typeduck_api->config_list_append_string
+		&& typeduck_api->config_list_append_string(config, key, value);
+}
+}
 
 TypeDuckSettings::TypeDuckSettings(RimeLeversApi* api) : api_(api)
 {
@@ -57,7 +67,7 @@ bool TypeDuckSettings::SetLanguageList(const std::vector<bool> result)
 	success &= rime->config_init(&config);
 	success &= rime->config_create_list(&config, "");
 	for (size_t i = 0; i < LanguageConfigSize; ++i) {
-		if (result[i]) success &= rime->config_list_append_string(&config, "", LanguageConfigNameList[i]);
+		if (result[i]) success &= ConfigListAppendString(&config, "", LanguageConfigNameList[i]);
 	}
 	rime->config_set_item(&config, "", &config);
 	success &= api_->customize_item(settings_, DISPLAY_LANGUAGES_KEY, &config);
@@ -122,12 +132,12 @@ bool TypeDuckSettings::Save()
 	RimeConfig config = { 0 };
 	success &= rime->config_init(&config);
 	success &= rime->config_create_list(&config, "");
-	                       success &= rime->config_list_append_string(&config, "", SHOW_CANGJIE_ROOTS_VALUE);
-	if (!enableCompletion) success &= rime->config_list_append_string(&config, "", DISABLE_COMPLETION_VALUE);
-	if (enableCorrection)  success &= rime->config_list_append_string(&config, "", ENABLE_CORRECTION_VALUE);
-	if (!enableSentence)   success &= rime->config_list_append_string(&config, "", DISABLE_SENTENCE_VALUE);
-	if (!enableLearning)   success &= rime->config_list_append_string(&config, "", DISABLE_LEARNING_VALUE);
-	if (!isCangjie5)       success &= rime->config_list_append_string(&config, "", USE_CANGJIE3_VALUE);
+	                       success &= ConfigListAppendString(&config, "", SHOW_CANGJIE_ROOTS_VALUE);
+	if (!enableCompletion) success &= ConfigListAppendString(&config, "", DISABLE_COMPLETION_VALUE);
+	if (enableCorrection)  success &= ConfigListAppendString(&config, "", ENABLE_CORRECTION_VALUE);
+	if (!enableSentence)   success &= ConfigListAppendString(&config, "", DISABLE_SENTENCE_VALUE);
+	if (!enableLearning)   success &= ConfigListAppendString(&config, "", DISABLE_LEARNING_VALUE);
+	if (!isCangjie5)       success &= ConfigListAppendString(&config, "", USE_CANGJIE3_VALUE);
 	rime->config_set_item(&config, "", &config);
 	success &= api_->customize_item(common_settings_, PATCH_DIRECTIVE, &config);
 	return !!success;

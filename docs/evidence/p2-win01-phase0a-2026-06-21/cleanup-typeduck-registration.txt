@@ -1,0 +1,14 @@
+cleanup_started=2026-06-21T14:29:06.7388580-07:00
+missing_registry=HKLM:\Software\Rime\TypeDuck
+removed_registry=HKLM:\Software\Wow6432Node\Rime\TypeDuck
+removed_registry=HKLM:\SOFTWARE\Microsoft\CTF\TIP\{707A7206-99E0-474B-9281-15E9BF908EDC}
+missing_registry=HKCR:\CLSID\{707A7206-99E0-474B-9281-15E9BF908EDC}
+missing_registry=HKCR:\Wow6432Node\CLSID\{707A7206-99E0-474B-9281-15E9BF908EDC}
+removed_registry=HKLM:\SYSTEM\CurrentControlSet\Control\Keyboard Layouts\E0200C04
+removed_registry=HKLM:\SYSTEM\CurrentControlSet\Control\Keyboard Layouts\E0210C04
+removed_file=C:\Windows\System32\TypeDuck.dll
+removed_file=C:\Windows\System32\TypeDuck.dll.old.0
+removed_file=C:\Windows\System32\TypeDuck.ime
+removed_file=C:\Windows\SysWOW64\TypeDuck.dll
+removed_file=C:\Windows\SysWOW64\TypeDuck.ime
+cleanup_finished=2026-06-21T14:29:06.8238777-07:00
