@@ -1,0 +1,60 @@
+﻿# AppVerifier IPC Warmup Hang Stack Excerpt
+
+Source: target\p2-win-phase0c-boundary\interactive\ipc-verifier-warmup-ngohaig-long.txt and live-stack-ipc-timeout-TypeDuckServer.txt.
+
+IPC warmup log:
+started=2026-06-21T16:00:49.3002463-07:00
+server_pid=9500 alive=True
+ipc_timeout=true pid=19988
+stdout=C:\Users\laubonghaudoi\Documents\GitHub\yune\target\p2-win-phase0c-boundary\interactive\ipc-verifier-warmup.stdout.txt
+stderr=C:\Users\laubonghaudoi\Documents\GitHub\yune\target\p2-win-phase0c-boundary\interactive\ipc-verifier-warmup.stderr.txt
+processes_after_ipc:
+
+
+ProcessName : TestTypeDuckIPC
+Id          : 19988
+Responding  : True
+Path        : C:\Users\laubonghaudoi\Documents\GitHub\TypeDuck-Windows\x64\Release\TestTypeDuckIPC.exe
+StartTime   : 6/21/2026 4:00:54 PM
+
+ProcessName : TypeDuckServer
+Id          : 9500
+Responding  : True
+Path        : C:\Users\laubonghaudoi\Documents\GitHub\TypeDuck-Windows\output\TypeDuckServer.exe
+StartTime   : 6/21/2026 4:00:49 PM
+
+
+
+stack=C:\Users\laubonghaudoi\Documents\GitHub\yune\target\p2-win-phase0c-boundary\interactive\live-stack-ipc-timeout-TypeDuckServer.txt
+
+Verifier modules loaded:
+1: modules:
+2:   00007FF6710A0000 C:\Users\laubonghaudoi\Documents\GitHub\TypeDuck-Windows\output\TypeDuckServer.exe
+3:   00007FFA23A60000 C:\Windows\SYSTEM32\ntdll.dll
+4:   00007FF9FA660000 C:\Windows\System32\verifier.dll
+5:   00007FFA048D0000 C:\Windows\SYSTEM32\vrfcore.dll
+6:   00007FF9F89D0000 C:\Windows\SYSTEM32\vfbasics.dll
+7:   00007FFA22F40000 C:\Windows\System32\KERNEL32.DLL
+8:   00007FFA20FE0000 C:\Windows\System32\KERNELBASE.dll
+
+Server thread under verifier during console IPC:
+239:     00007FFA22F6E957 KERNEL32!BaseThreadInitThunk+0x17
+240:     00007FFA23AE7C1C ntdll!RtlUserThreadStart+0x2c
+241:   thread 13228 suspend_count_before=0 rip=00007FFA23AF8505 rsp=000000F7719FB0D0 rbp=0000024FE9617500
+242:     00007FFA23AF8505 ntdll!RtlInsertElementGenericTableAvl+0x165
+243:     00007FF9FA66501C verifier!VerifierSetFaultInjectionProbability+0x2d9c
+244:     00007FF9FA662675 verifier!VerifierSetFaultInjectionProbability+0x3f5
+245:     00007FFA23A6303B ntdll!RtlGetUserInfoHeap+0xa3b
+246:     00007FFA23B75A9F ntdll!RtlSetExtendedFeaturesMask+0x1ef
+247:     00007FFA23A914A1 ntdll!RtlCreateUnicodeString+0x721
+248:     00007FFA23A7AA4C ntdll!RtlAllocateHeap+0xabc
+249:     00007FFA048DD411 vrfcore!VerifierSuspendFaultInjection+0xb1
+250:     00007FF9F89E47FA vfbasics+0x147fa
+251:     00007FF9DA5D60E3 rime!rime_levers_get_api+0x81853
+252:     00007FF9DA5ACEFD rime!rime_levers_get_api+0x5866d
+253:     00007FF9DA4B8B81 rime!RimeSelectSchema+0x1d0c1
+254:     00007FF9DA4A10D8 rime!RimeSelectSchema+0x5618
+255:     00007FF9DA497850 rime!RimeCreateSession+0x1e0
+256:     00007FF6710D9B53 TypeDuckServer!boost::archive::codecvt_null<wchar_t>::~codecvt_null<wchar_t>+0x28df3
+
+Interpretation: the same verifier-side RimeCreateSession hang reproduces through TestTypeDuckIPC without Notepad or the candidate renderer. This rules out pure WeaselUI/DirectWrite rendering debt as the first verifier-observed blocker.

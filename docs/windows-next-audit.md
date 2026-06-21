@@ -18,7 +18,7 @@ The current `dev` tree can be built, packaged, registered, and smoke-tested far 
 
 Evidence folder: `docs/evidence/p2-win01-phase0a-2026-06-21/`.
 
-Phase 0C boundary evidence now adds a non-elevated candidate-contract finding:
+Phase 0C boundary evidence adds candidate-contract and AppVerifier findings:
 
 - Active TypeDuck-Windows and packaged Yune headers agree on the upstream-shaped
   x64 `RimeCandidate` layout: `text`, `comment`, `reserved`, size `24`.
@@ -30,8 +30,14 @@ Phase 0C boundary evidence now adds a non-elevated candidate-contract finding:
   match candidate comment bytes. Yune emits display/simple comments such as
   `U+262F` or literal `\fngo5hai6`; the oracle emits rich dictionary payloads
   starting with actual `\f\r1,` bytes and row separators.
-- Application Verifier/PageHeap crash-stack capture is still pending explicit
-  approval for verifier state changes and test IME registration.
+- Application Verifier did not reproduce the original Phase 0A heap corruption
+  or `DWrite.dll` crash stop. It changed the first observable failure into a
+  hang: Notepad waits in `TypeDuck.dll` for server IPC during
+  `WeaselTSF::ActivateEx`, while `TypeDuckServer.exe` is stopped under verifier
+  heap instrumentation inside the Yune-backed `rime.dll` `RimeCreateSession`
+  path.
+- The same server-side verifier hang reproduces through `TestTypeDuckIPC.exe`
+  without Notepad, `WeaselUI`, or DirectWrite rendering.
 
 Phase 0C evidence folder:
 `docs/evidence/p2-win01-phase0c-2026-06-21/`.
@@ -43,9 +49,9 @@ Phase 0C evidence folder:
 | `WeaselTSF` | reuse now | It owns TSF registration, key routing, focus/edit sinks, composition, language bar, and candidate-list integration. These are the highest-risk Windows-native lessons to preserve. | Keep it as the Phase 0A proof target, but first debug the Notepad hang/server crash path. |
 | `WeaselIPC` | wrap temporarily | Existing TSF/client code already speaks this IPC protocol; current Yune-backed server smoke passed through it. | Keep for first dogfood. Later replace or version it only after YuneHost contract tests exist. |
 | `WeaselIPCServer` | wrap temporarily | Existing named-pipe server works, but it hides startup failures and waits behind first-run deployment. The non-invasive smoke passed through it. | Keep initially; add readiness/logging if it remains in product code. |
-| `WeaselServer` | wrap temporarily | It hosts the IPC server, tray menu, native candidate UI, and `RimeWithWeaselHandler`. Current x64 server can load Yune, but the interactive TSF smoke crashed in the native UI/server path. | Keep for Phase 0 debugging. Split engine hosting out into YuneHost only after the crash path is understood or isolated. |
-| `RimeWithWeasel` | wrap temporarily | It is the current compatibility adapter from the Weasel frontend to a Rime-shaped engine. Phase 0C found the active `RimeCandidate` layout agrees with packaged Yune, but the Yune comment payload for `ngohaig` is not TypeDuck v1.1.2 rich-comment compatible. | Use as reference for session/status/context behavior; keep boundary tests before replacing it with a narrow YuneHost layer. |
-| `WeaselUI` | reference now | It contains candidate-window rendering, positioning, dictionary panel, and TypeDuck layout lessons, but carries old rendering and layout debt. The `DWrite.dll` crash makes this a suspect area, and Phase 0C found fragile rich-comment parsing paths, but the input comment payload is not yet well-formed TypeDuck oracle data when Yune is the engine. | Mine positioning and feature behavior. Do not preserve the old UI architecture by default. |
+| `WeaselServer` | wrap temporarily | It hosts the IPC server, tray menu, native candidate UI, and `RimeWithWeaselHandler`. Current x64 server can load Yune without verifier, but under verifier it hangs while creating a Yune-backed Rime session before candidate UI rendering. | Keep for Phase 0 debugging. Split engine hosting out into YuneHost only after the Yune session-creation and candidate-comment boundaries are fixed or isolated. |
+| `RimeWithWeasel` | wrap temporarily | It is the current compatibility adapter from the Weasel frontend to a Rime-shaped engine. Phase 0C found the active `RimeCandidate` layout agrees with packaged Yune, the Yune comment payload for `ngohaig` is not TypeDuck v1.1.2 rich-comment compatible, and verifier stops before candidate consumption in Yune-backed session creation. | Use as reference for session/status/context behavior; keep boundary tests before replacing it with a narrow YuneHost layer. |
+| `WeaselUI` | reference now | It contains candidate-window rendering, positioning, dictionary panel, and TypeDuck layout lessons, but carries old rendering and layout debt. Phase 0C found fragile rich-comment parsing paths, but AppVerifier reproduced the first blocker through console IPC without `WeaselUI` or DirectWrite, so pure renderer debt is not the current blocking classification. | Mine positioning and feature behavior. Do not preserve the old UI architecture by default. Revisit only after Yune boundary blockers are fixed or ruled out. |
 | `WeaselDeployer` | wrap temporarily | It owns deploy/settings/about/dictionary UI and is needed by the current setup path. It needed a small Yune ABI compatibility fix for fork-only config list APIs. | Keep only for Phase 0. Move settings/dictionary/debug UI to the new settings surface if WebView2 proves acceptable. |
 | `WeaselSetup` | wrap temporarily | It registered the current IME path successfully, but uninstall left state that required targeted cleanup and one pending reboot deletion. | Use for Phase 0 evidence only. Reassess installer technology after the repo/process decision. |
 | `output/install.nsi` | reference now | It documents packaging and install lifecycle behavior, but generated output paths are fragile. | Use as install behavior reference; do not treat `output/` as source architecture. |
@@ -64,8 +70,9 @@ Phase 0C evidence folder:
 - First-run Yune deployment can delay IPC readiness. A production host needs explicit readiness status and logs.
 - `output/data` is not ignored. For Phase 0 smoke, schema data was staged in a temporary Yune target folder instead of copying it into the Windows repo.
 - The current Windows frontend is not ready for product dogfooding: real TSF activation in Notepad exposed a crash before text could be committed.
-- The crash remains a Yune/frontend boundary problem. Phase 0C rules out an active `RimeCandidate` stride mismatch, but finds a real candidate-comment byte mismatch: Yune's `ngohaig` comments do not match the TypeDuck v1.1.2 `\f\r1,...` rich dictionary payloads expected by the old TypeDuck UI path.
-- The current installer/deployer path can register the IME, but cleanup is not robust enough to trust for repeated development loops without explicit verification.
+- The crash remains a Yune/frontend boundary problem. Phase 0C rules out an active `RimeCandidate` stride mismatch, finds a real candidate-comment byte mismatch, and shows an AppVerifier blocker in Yune-backed session creation before candidate rendering.
+- The exact first corrupting allocation/free stack for the original Phase 0A `ntdll.dll`/`DWrite.dll` crashes remains missing because AppVerifier changed the failure mode to a pre-candidate hang.
+- The current installer/deployer path can register the IME, but cleanup is not robust enough to trust for repeated development loops without explicit verification. Phase 0C cleanup removed active verifier/IME state; only `C:\Windows\System32\TypeDuck.dll.old.0` remains scheduled for deletion on reboot.
 
 ## Phase 0A Blocker
 
@@ -74,14 +81,14 @@ The remaining acceptance proof is still the interactive TSF smoke:
 - Type `ngohaig` in Notepad and confirm Yune-backed Cantonese candidates can be shown and committed without hanging Notepad or crashing `TypeDuckServer.exe`.
 - Repeat in a Chromium/WebView-like text field after Notepad passes.
 
-This no longer blocks on approval; approval was granted and the setup path ran. It now blocks on debugging or isolating the `TypeDuckServer.exe` crash path observed during the real TSF smoke.
+This no longer blocks on approval for setup; approval was granted and the setup path ran. It now blocks on fixing or isolating the Yune boundary blockers observed during the real TSF smoke.
 
 ## Required Boundary Diagnosis
 
 Do these before any YuneHost or WebView2 product spike:
 
-- Run `TypeDuckServer.exe` under PageHeap/Application Verifier, for example with `gflags /p /enable TypeDuckServer.exe /full`, and capture the first corrupting allocation/free stack.
+- Run `TypeDuckServer.exe` under PageHeap/Application Verifier, for example with `gflags /p /enable TypeDuckServer.exe /full`, and capture the first corrupting allocation/free stack. Phase 0C ran Application Verifier and captured the strongest available live stacks, but verifier changed the failure into a `RimeCreateSession` hang instead of the original heap-corruption/crash stop.
 - Confirm the frontend strides and owns the candidate array according to the exact `RimeCandidate` layout exported by the packaged Yune headers. Phase 0C non-elevated evidence confirms this layout is compatible.
 - Diff the `ngohaig` candidate text/comment bytes emitted by Yune against the TypeDuck `librime` fork oracle for the same input, especially rich dictionary-panel comments using control bytes. Phase 0C non-elevated evidence confirms a comment-byte mismatch.
-- Treat the current issue as a Yune TypeDuck-profile candidate-comment compatibility/contract bug unless the pending verifier crash stack proves an independent adapter/UI corruption path.
-- Only after those checks pass should the remaining crash be attributed to pure WeaselUI/DirectWrite debt.
+- Treat the current issue as a Yune TypeDuck-profile compatibility/boundary bug, covering both the candidate-comment mismatch and verifier-observed session-creation blocker.
+- Only after those Yune boundary checks pass should a remaining crash be attributed to pure WeaselUI/DirectWrite debt.

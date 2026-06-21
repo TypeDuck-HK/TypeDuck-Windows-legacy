@@ -8,20 +8,21 @@ Do not create a fresh repository yet.
 
 Keep working in `TypeDuck-Windows` on `dev` for Phase 0 and the first Yune-backed TSF dogfood. Treat the current repo as the discovery and proof harness.
 
-The current state is not ready for a fresh YuneHost/WebView2 product spike. Phase 0A found that the existing IME can register and the server IPC path can reach Yune, but the real Notepad TSF path hangs/crashes while consuming/rendering Yune-backed candidates. Diagnose the Yune/frontend boundary first, then review the repo decision again before writing new product layers.
+The current state is not ready for a fresh YuneHost/WebView2 product spike. Phase 0A found that the existing IME can register and the server IPC path can reach Yune, but the real Notepad TSF path hangs/crashes before text can be committed. Diagnose the Yune/frontend boundary first, then review the repo decision again before writing new product layers.
 
-Phase 0C non-elevated evidence narrows that boundary: the active candidate
-struct layout is compatible, but Yune's `ngohaig` candidate comments are not
-byte-compatible with the TypeDuck v1.1.2 rich `\f\r1,...` payloads consumed by
-the old UI. The verifier/PageHeap crash stack and interactive retest remain
-approval-gated.
+Phase 0C evidence narrows that boundary: the active candidate struct layout is
+compatible, but Yune's `ngohaig` candidate comments are not byte-compatible with
+the TypeDuck v1.1.2 rich `\f\r1,...` payloads consumed by the old UI. Under
+AppVerifier, Notepad blocks in the TSF DLL waiting for server IPC, while the
+server stops inside Yune-backed `RimeCreateSession`; the same server hang
+reproduces through console IPC without the candidate renderer.
 
 ## Rationale
 
 - The existing repo already has TSF registration, key routing, composition, candidate-list integration, installer/deployer entry points, and TypeDuck-specific UI behavior.
 - The current `dev` tree can build x64 server/deployer/test artifacts and Win32 TSF/IME artifacts against Yune with narrow compatibility fixes.
 - The repo is now the fastest place to reproduce the interactive crash because it contains the exact TSF, server, candidate UI, and setup path that failed.
-- It is also the fastest place to verify the candidate-comment contract fix or prove an independent adapter/UI crash path, because `RimeWithWeasel` and `WeaselUI` are the consumers of the mismatched comment data.
+- It is also the fastest place to verify the Yune session-creation and candidate-comment boundary fixes or prove an independent adapter/UI crash path, because `RimeWithWeasel`, `WeaselIPCServer`, and `WeaselUI` are the current consumers around that boundary.
 - A fresh repo before TSF proof would force us to rediscover Windows IME registration and TSF lifecycle behavior before we know which pieces actually need to survive.
 - The old architecture is not the target. Keeping this repo now is a risk-reduction move, not a promise to preserve every module.
 - The repo decision must be re-evaluated immediately after the first passing interactive Notepad smoke. That is the natural point where TSF, IPC, installer, server, and candidate-rendering survival value is known.
@@ -70,10 +71,10 @@ Create a fresh Yune-first Windows repo only if, after the Phase 0A blocker is re
 
 If a fresh repo is chosen later, this audit must be the copy list: TSF lifecycle, key routing, candidate positioning, installer lessons, tests, and TypeDuck behavior requirements. Everything else is rewritten or discarded deliberately.
 
-Until then, the next action is not repo creation. It is to capture the remaining
-verifier crash evidence, fix or explicitly isolate the candidate-comment
-boundary, then make the current TSF smoke pass or produce a reviewed decision
-that the old native server/UI path should be bypassed.
+Until then, the next action is not repo creation. It is to fix or explicitly
+isolate the Yune session-creation and candidate-comment boundaries, then make
+the current TSF smoke pass or produce a reviewed decision that the old native
+server/UI path should be bypassed.
 
 ## Working Rules
 

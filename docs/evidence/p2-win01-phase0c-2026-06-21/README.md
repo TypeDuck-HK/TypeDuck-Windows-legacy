@@ -2,19 +2,30 @@
 
 Date: 2026-06-21.
 
-Scope: non-elevated Phase 0C boundary diagnosis for the Notepad TSF crash found
-in Phase 0A. This evidence was captured before any new YuneHost, WebView2, or
-product implementation work.
+Scope: Phase 0C boundary diagnosis for the Notepad TSF crash found in Phase 0A.
+This evidence was captured before any new YuneHost, WebView2, or product
+implementation work.
 
 ## Status
 
 This slice proves a Yune-vs-TypeDuck candidate comment boundary mismatch for
-`ngohaig`, and rules out a simple `RimeCandidate` stride mismatch between the
-packaged Yune headers and the active TypeDuck-Windows adapter headers.
+`ngohaig`, rules out a simple `RimeCandidate` stride mismatch between the
+packaged Yune headers and the active TypeDuck-Windows adapter headers, and adds
+Application Verifier evidence from the interactive TSF path.
 
-It does not yet include the required Application Verifier/PageHeap crash stack.
-That step is still pending explicit approval because it requires verifier state
-changes plus test IME registration.
+Application Verifier did not reproduce the original Phase 0A heap-corruption or
+`DWrite.dll` crash stop. It changed the first observable failure into a hang:
+Notepad waits in the TypeDuck TSF DLL for server IPC, while
+`TypeDuckServer.exe` is stopped under verifier heap instrumentation inside the
+Yune-backed `rime.dll` `RimeCreateSession` path. A console IPC warmup reproduces
+the same server-side verifier hang without Notepad or the candidate renderer.
+
+The exact first corrupting allocation/free stack for the original Phase 0A crash
+therefore remains missing. The strongest current classification is still **1:
+Yune TypeDuck-profile compatibility / boundary bug**, with the boundary now
+broader than candidate comments alone: candidate comments are byte-incompatible,
+and verifier exposes a Yune-backed session-creation blocker before candidate UI
+rendering.
 
 ## Inputs
 
@@ -69,6 +80,57 @@ $server = Start-Process -FilePath "$out\TypeDuckServer.exe" -WorkingDirectory $o
 ```
 
 Result: exit code `0`; `status.schema_id=jyut6ping3`; candidate data returned.
+
+## AppVerifier TSF Reproduction
+
+Captured files:
+
+- `appverifier-notepad-tsf-hang-stack-excerpt.txt`
+- `appverifier-server-rime-create-session-stack-excerpt.txt`
+- `appverifier-ipc-rime-create-session-stack-excerpt.txt`
+- `cleanup-status.txt`
+
+Setup:
+
+- WER LocalDumps was enabled for `TypeDuckServer.exe`.
+- Application Verifier was enabled for `TypeDuckServer.exe` using the installed
+  `appverif.exe`.
+- The test IME was registered through the existing setup/deployer path.
+- The active profile was switched to TypeDuck with
+  `ITfInputProcessorProfileMgr::ActivateProfile`.
+
+Notepad reproduction result:
+
+- Notepad did not reach a visible candidate-rendering stack.
+- The target Notepad process was blocked in `TypeDuck.dll`:
+  `WeaselTSF::ActivateEx` -> `_EnsureServerConnected` ->
+  `weasel::ClientImpl::_SendMessage` -> `ReadFile`.
+- The paired `TypeDuckServer.exe` process had verifier modules loaded and was
+  stopped under `RtlAllocateHeap` / verifier frames inside Yune-backed
+  `rime.dll`: `RimeCreateSession` -> `RimeSelectSchema` ->
+  `rime_levers_get_api` frames.
+
+Console IPC reproduction result:
+
+- `TestTypeDuckIPC.exe /console` with `ngohaig` timed out under the same
+  verifier setup.
+- The server stack again stopped under verifier heap instrumentation inside
+  Yune-backed `RimeCreateSession`.
+- This reproduction does not involve Notepad, `WeaselTSF`, `WeaselUI`, or
+  DirectWrite candidate rendering, so pure renderer debt is not the first
+  verifier-observed blocker.
+
+Cleanup status:
+
+- User-level WER dump state was removed.
+- The user input list was restored to `en-US` / `0409:00000409`.
+- No `TypeDuckServer.exe`, `TestTypeDuckIPC.exe`, or Notepad smoke process
+  remained active after the smoke.
+- Application Verifier was disabled for `TypeDuckServer.exe`, and machine-level
+  TypeDuck TIP/layout registration was removed.
+- Active TypeDuck files were removed from `System32` and `SysWOW64`; only
+  `C:\Windows\System32\TypeDuck.dll.old.0` remains as a reboot-pending backup
+  deletion. See `cleanup-status.txt`.
 
 ## Candidate Layout
 
@@ -138,7 +200,7 @@ for `ngohaig` when the mobile schema is active.
 ## Current Classification
 
 Current evidence supports classification **1: Yune TypeDuck-profile
-compatibility / candidate-comment boundary bug** as a real blocker:
+compatibility / boundary bug** as the blocking bucket:
 
 - Candidate layout/stride is compatible at the active Yune/TypeDuck-Windows
   boundary.
@@ -147,25 +209,21 @@ compatibility / candidate-comment boundary bug** as a real blocker:
 - Candidate comments are not byte-compatible with the TypeDuck fork oracle.
 - The old native UI has rich-comment parsing debt, but the data reaching it from
   Yune is not the rich payload shape that TypeDuck-Windows historically expects.
+- Under AppVerifier, the first reproducible blocker is in the Yune-backed
+  `RimeCreateSession` path and can be reproduced through console IPC without
+  Notepad, `WeaselUI`, or DirectWrite rendering.
 
-The crash stack is still required before closing Phase 0C. Application Verifier
-or PageHeap must still capture whether the observed `ntdll.dll` heap corruption
-and `DWrite.dll` access violation are triggered by the mismatched comment
-contract, renderer handling, or another adapter/UI fault.
+This does not prove that the original Phase 0A `DWrite.dll` crash was caused by
+`RimeCreateSession`; it proves that verifier finds an earlier Yune boundary
+blocker before candidate rendering. The first corrupting allocation/free stack
+for the original crash remains the main missing evidence.
 
-## Pending Approval-Gated Work
+## Remaining Work
 
-The following were not run in this evidence slice because they require explicit
-approval:
-
-- Enable PageHeap/Application Verifier for `TypeDuckServer.exe`.
-- Register/install the test IME.
-- Reproduce the Notepad TSF crash.
-- Capture first corrupting allocation/free stack or the strongest available
-  substitute if debugger tools are unavailable.
-- Disable verifier, uninstall/unregister the test IME, and verify no active
-  TypeDuck layout/process remains.
+- Fix or isolate the Yune TypeDuck-profile boundary blockers, then rerun the
+  interactive Notepad smoke without verifier to determine whether the original
+  Phase 0A `ntdll.dll`/`DWrite.dll` crash is gone or remains as separate UI debt.
 
 Tool discovery found `appverif.exe` present. `gflags.exe`, WinDbg, and `cdb.exe`
-were not found in PATH or standard Windows Kits debugger locations during the
-non-elevated pass.
+were not found in PATH or standard Windows Kits debugger locations during this
+slice.
