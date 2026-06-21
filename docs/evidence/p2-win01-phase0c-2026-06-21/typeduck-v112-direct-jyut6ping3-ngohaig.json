@@ -1,0 +1,61 @@
+{
+    "schema_id":  "jyut6ping3",
+    "schema_name":  "粵語拼音",
+    "input":  "ngohaig",
+    "rime_get_input":  "ngohaig",
+    "processed":  [
+                      1,
+                      1,
+                      1,
+                      1,
+                      1,
+                      1,
+                      1
+                  ],
+    "is_composing":  true,
+    "is_ascii_mode":  false,
+    "preedit":  "ngo hai g",
+    "commit_text_preview":  "我係個",
+    "highlighted_candidate_index":  0,
+    "page_size":  6,
+    "page_no":  0,
+    "is_last_page":  false,
+    "selected_candidates":  [
+                                {
+                                    "index":  0,
+                                    "text":  "我係個",
+                                    "comment":  "\f\r1,我係個,ngo5hai6go3,1,0,,,,composition,,,,,,,,,\r1,我係,ngo5hai6,1,0,,oth,ver,,,我是,,,I am,,,,\r1,個,go3,1,0,,mw,,,,,,個人，個案，個性,item of,(measure),,(measure),(satuan benda)",
+                                    "quality":  0
+                                },
+                                {
+                                    "index":  1,
+                                    "text":  "我係",
+                                    "comment":  "\f\r1,我係,ngo5hai6,1,0,,oth,ver,,,我是,,,I am,,,,",
+                                    "quality":  -0.99980609998659253
+                                },
+                                {
+                                    "index":  2,
+                                    "text":  "我喺",
+                                    "comment":  "\f\r1,我喺,ngo5hai2,1,0,,oth,ver,,,,,,I am at,,,,",
+                                    "quality":  -0.99997943999997652
+                                },
+                                {
+                                    "index":  3,
+                                    "text":  "我",
+                                    "comment":  "\f\r1,我,ngo5,1,0,,n,,,,,,,\"I, me\",میں,म हो,मैं,saya",
+                                    "quality":  -0.95834520324082417
+                                },
+                                {
+                                    "index":  4,
+                                    "text":  "俄",
+                                    "comment":  "\f\r1,俄,ngo4,1,0,,n,,,,,,,Russian,,,,rusia",
+                                    "quality":  -0.998817709747997
+                                },
+                                {
+                                    "index":  5,
+                                    "text":  "柯",
+                                    "comment":  "\f\r1,柯,o1,1,0,,n,,surname,,,,,surname [Or],,,,nama keluarga (Or)",
+                                    "quality":  -0.99968915004730419
+                                }
+                            ]
+}

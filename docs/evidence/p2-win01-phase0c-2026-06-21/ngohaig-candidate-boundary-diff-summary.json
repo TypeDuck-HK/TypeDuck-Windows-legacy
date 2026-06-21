@@ -1,0 +1,278 @@
+{
+  "yune_jyut6ping3": {
+    "schema_id": "jyut6ping3",
+    "schema_name": "粵語拼音",
+    "input": "ngohaig",
+    "preedit": "ngohaig",
+    "commit_text_preview": "我係個",
+    "page_size": 5,
+    "candidate_count": 5,
+    "first_rows": [
+      {
+        "index": 0,
+        "text": "我係個",
+        "text_utf8_hex": "e68891e4bf82e5808b",
+        "comment": " ☯ ",
+        "comment_utf8_hex_prefix": "20e298af20",
+        "comment_len_chars": 3,
+        "has_form_feed": false,
+        "has_cr_rows": false,
+        "quality": null
+      },
+      {
+        "index": 1,
+        "text": "我係",
+        "text_utf8_hex": "e68891e4bf82",
+        "comment": "\\fngo5hai6",
+        "comment_utf8_hex_prefix": "5c666e676f3568616936",
+        "comment_len_chars": 10,
+        "has_form_feed": false,
+        "has_cr_rows": false,
+        "quality": null
+      },
+      {
+        "index": 2,
+        "text": "我喺",
+        "text_utf8_hex": "e68891e596ba",
+        "comment": "\\fngo5hai2",
+        "comment_utf8_hex_prefix": "5c666e676f3568616932",
+        "comment_len_chars": 10,
+        "has_form_feed": false,
+        "has_cr_rows": false,
+        "quality": null
+      },
+      {
+        "index": 3,
+        "text": "我",
+        "text_utf8_hex": "e68891",
+        "comment": "\\fngo5",
+        "comment_utf8_hex_prefix": "5c666e676f35",
+        "comment_len_chars": 6,
+        "has_form_feed": false,
+        "has_cr_rows": false,
+        "quality": null
+      },
+      {
+        "index": 4,
+        "text": "猗",
+        "text_utf8_hex": "e78c97",
+        "comment": "\\fngo5",
+        "comment_utf8_hex_prefix": "5c666e676f35",
+        "comment_len_chars": 6,
+        "has_form_feed": false,
+        "has_cr_rows": false,
+        "quality": null
+      }
+    ]
+  },
+  "typeduck_v112_jyut6ping3": {
+    "schema_id": "jyut6ping3",
+    "schema_name": "粵語拼音",
+    "input": "ngohaig",
+    "preedit": "ngo hai g",
+    "commit_text_preview": "我係個",
+    "page_size": 6,
+    "candidate_count": 6,
+    "first_rows": [
+      {
+        "index": 0,
+        "text": "我係個",
+        "text_utf8_hex": "e68891e4bf82e5808b",
+        "comment": "\f\r1,我係個,ngo5hai6go3,1,0,,,,composition,,,,,,,,,\r1,我係,ngo5hai6,1,0,,oth,ver,,,我是,,,I am,,,,\r1,個,go3,1,0,,mw,,,,,,個人，個案，個性,item of,(measure),,(measure),(satuan benda)",
+        "comment_utf8_hex_prefix": "0c0d312ce68891e4bf82e5808b2c6e676f3568616936676f332c312c302c2c2c2c636f6d706f736974696f6e2c2c2c2c2c2c2c2c2c0d312ce68891e4bf822c6e676f35686169362c312c302c2c6f74682c7665722c2c2ce68891e698af2c2c2c4920616d2c2c2c2c0d312ce5808b2c676f332c312c302c2c",
+        "comment_len_chars": 164,
+        "has_form_feed": true,
+        "has_cr_rows": true,
+        "quality": 0
+      },
+      {
+        "index": 1,
+        "text": "我係",
+        "text_utf8_hex": "e68891e4bf82",
+        "comment": "\f\r1,我係,ngo5hai6,1,0,,oth,ver,,,我是,,,I am,,,,",
+        "comment_utf8_hex_prefix": "0c0d312ce68891e4bf822c6e676f35686169362c312c302c2c6f74682c7665722c2c2ce68891e698af2c2c2c4920616d2c2c2c2c",
+        "comment_len_chars": 44,
+        "has_form_feed": true,
+        "has_cr_rows": true,
+        "quality": -0.9998060999865925
+      },
+      {
+        "index": 2,
+        "text": "我喺",
+        "text_utf8_hex": "e68891e596ba",
+        "comment": "\f\r1,我喺,ngo5hai2,1,0,,oth,ver,,,,,,I am at,,,,",
+        "comment_utf8_hex_prefix": "0c0d312ce68891e596ba2c6e676f35686169322c312c302c2c6f74682c7665722c2c2c2c2c2c4920616d2061742c2c2c2c",
+        "comment_len_chars": 45,
+        "has_form_feed": true,
+        "has_cr_rows": true,
+        "quality": -0.9999794399999765
+      },
+      {
+        "index": 3,
+        "text": "我",
+        "text_utf8_hex": "e68891",
+        "comment": "\f\r1,我,ngo5,1,0,,n,,,,,,,\"I, me\",میں,म हो,मैं,saya",
+        "comment_utf8_hex_prefix": "0c0d312ce688912c6e676f352c312c302c2c6e2c2c2c2c2c2c2c22492c206d65222cd985db8cdaba2ce0a4ae20e0a4b9e0a58b2ce0a4aee0a588e0a4822c73617961",
+        "comment_len_chars": 49,
+        "has_form_feed": true,
+        "has_cr_rows": true,
+        "quality": -0.9583452032408242
+      },
+      {
+        "index": 4,
+        "text": "俄",
+        "text_utf8_hex": "e4bf84",
+        "comment": "\f\r1,俄,ngo4,1,0,,n,,,,,,,Russian,,,,rusia",
+        "comment_utf8_hex_prefix": "0c0d312ce4bf842c6e676f342c312c302c2c6e2c2c2c2c2c2c2c5275737369616e2c2c2c2c7275736961",
+        "comment_len_chars": 40,
+        "has_form_feed": true,
+        "has_cr_rows": true,
+        "quality": -0.998817709747997
+      },
+      {
+        "index": 5,
+        "text": "柯",
+        "text_utf8_hex": "e69faf",
+        "comment": "\f\r1,柯,o1,1,0,,n,,surname,,,,,surname [Or],,,,nama keluarga (Or)",
+        "comment_utf8_hex_prefix": "0c0d312ce69faf2c6f312c312c302c2c6e2c2c7375726e616d652c2c2c2c2c7375726e616d65205b4f725d2c2c2c2c6e616d61206b656c756172676120284f7229",
+        "comment_len_chars": 63,
+        "has_form_feed": true,
+        "has_cr_rows": true,
+        "quality": -0.9996891500473042
+      }
+    ]
+  },
+  "typeduck_v112_mobile": {
+    "schema_id": "jyut6ping3_mobile",
+    "schema_name": "粵語拼音",
+    "input": "ngohaig",
+    "preedit": "ngo hai g",
+    "commit_text_preview": "我係個",
+    "page_size": 50,
+    "candidate_count": 50,
+    "first_rows": [
+      {
+        "index": 0,
+        "text": "我係個",
+        "text_utf8_hex": "e68891e4bf82e5808b",
+        "comment": "\f\r1,我係個,ngo5hai6go3,1,0,,,,composition,,,,,,,,,\r1,我係,ngo5hai6,1,0,,oth,ver,,,我是,,,I am,,,,\r1,個,go3,1,0,,mw,,,,,,個人，個案，個性,item of,(measure),,(measure),(satuan benda)",
+        "comment_utf8_hex_prefix": "0c0d312ce68891e4bf82e5808b2c6e676f3568616936676f332c312c302c2c2c2c636f6d706f736974696f6e2c2c2c2c2c2c2c2c2c0d312ce68891e4bf822c6e676f35686169362c312c302c2c6f74682c7665722c2c2ce68891e698af2c2c2c4920616d2c2c2c2c0d312ce5808b2c676f332c312c302c2c",
+        "comment_len_chars": 164,
+        "has_form_feed": true,
+        "has_cr_rows": true,
+        "quality": 0
+      },
+      {
+        "index": 1,
+        "text": "我係",
+        "text_utf8_hex": "e68891e4bf82",
+        "comment": "\f\r1,我係,ngo5hai6,1,0,,oth,ver,,,我是,,,I am,,,,",
+        "comment_utf8_hex_prefix": "0c0d312ce68891e4bf822c6e676f35686169362c312c302c2c6f74682c7665722c2c2ce68891e698af2c2c2c4920616d2c2c2c2c",
+        "comment_len_chars": 44,
+        "has_form_feed": true,
+        "has_cr_rows": true,
+        "quality": -0.9998060999865925
+      },
+      {
+        "index": 2,
+        "text": "我喺",
+        "text_utf8_hex": "e68891e596ba",
+        "comment": "\f\r1,我喺,ngo5hai2,1,0,,oth,ver,,,,,,I am at,,,,",
+        "comment_utf8_hex_prefix": "0c0d312ce68891e596ba2c6e676f35686169322c312c302c2c6f74682c7665722c2c2c2c2c2c4920616d2061742c2c2c2c",
+        "comment_len_chars": 45,
+        "has_form_feed": true,
+        "has_cr_rows": true,
+        "quality": -0.9999794399999765
+      },
+      {
+        "index": 3,
+        "text": "我",
+        "text_utf8_hex": "e68891",
+        "comment": "\f\r1,我,ngo5,1,0,,n,,,,,,,\"I, me\",میں,म हो,मैं,saya",
+        "comment_utf8_hex_prefix": "0c0d312ce688912c6e676f352c312c302c2c6e2c2c2c2c2c2c2c22492c206d65222cd985db8cdaba2ce0a4ae20e0a4b9e0a58b2ce0a4aee0a588e0a4822c73617961",
+        "comment_len_chars": 49,
+        "has_form_feed": true,
+        "has_cr_rows": true,
+        "quality": -0.9583452032408242
+      },
+      {
+        "index": 4,
+        "text": "俄",
+        "text_utf8_hex": "e4bf84",
+        "comment": "\f\r1,俄,ngo4,1,0,,n,,,,,,,Russian,,,,rusia",
+        "comment_utf8_hex_prefix": "0c0d312ce4bf842c6e676f342c312c302c2c6e2c2c2c2c2c2c2c5275737369616e2c2c2c2c7275736961",
+        "comment_len_chars": 40,
+        "has_form_feed": true,
+        "has_cr_rows": true,
+        "quality": -0.998817709747997
+      },
+      {
+        "index": 5,
+        "text": "柯",
+        "text_utf8_hex": "e69faf",
+        "comment": "\f\r1,柯,o1,1,0,,n,,surname,,,,,surname [Or],,,,nama keluarga (Or)",
+        "comment_utf8_hex_prefix": "0c0d312ce69faf2c6f312c312c302c2c6e2c2c7375726e616d652c2c2c2c2c7375726e616d65205b4f725d2c2c2c2c6e616d61206b656c756172676120284f7229",
+        "comment_len_chars": 63,
+        "has_form_feed": true,
+        "has_cr_rows": true,
+        "quality": -0.9996891500473042
+      }
+    ]
+  },
+  "diff_yune_vs_typeduck_v112_jyut6ping3": [
+    {
+      "index": 0,
+      "text_match": true,
+      "comment_match": false,
+      "yune_text": "我係個",
+      "typeduck_text": "我係個",
+      "yune_comment": " ☯ ",
+      "typeduck_comment": "\f\r1,我係個,ngo5hai6go3,1,0,,,,composition,,,,,,,,,\r1,我係,ngo5hai6,1,0,,oth,ver,,,我是,,,I am,,,,\r1,個,go3,1,0,,mw,,,,,,個人，個案，個性,item of,(measure),,(measure),(satuan benda)"
+    },
+    {
+      "index": 1,
+      "text_match": true,
+      "comment_match": false,
+      "yune_text": "我係",
+      "typeduck_text": "我係",
+      "yune_comment": "\\fngo5hai6",
+      "typeduck_comment": "\f\r1,我係,ngo5hai6,1,0,,oth,ver,,,我是,,,I am,,,,"
+    },
+    {
+      "index": 2,
+      "text_match": true,
+      "comment_match": false,
+      "yune_text": "我喺",
+      "typeduck_text": "我喺",
+      "yune_comment": "\\fngo5hai2",
+      "typeduck_comment": "\f\r1,我喺,ngo5hai2,1,0,,oth,ver,,,,,,I am at,,,,"
+    },
+    {
+      "index": 3,
+      "text_match": true,
+      "comment_match": false,
+      "yune_text": "我",
+      "typeduck_text": "我",
+      "yune_comment": "\\fngo5",
+      "typeduck_comment": "\f\r1,我,ngo5,1,0,,n,,,,,,,\"I, me\",میں,म हो,मैं,saya"
+    },
+    {
+      "index": 4,
+      "text_match": false,
+      "comment_match": false,
+      "yune_text": "猗",
+      "typeduck_text": "俄",
+      "yune_comment": "\\fngo5",
+      "typeduck_comment": "\f\r1,俄,ngo4,1,0,,n,,,,,,,Russian,,,,rusia"
+    },
+    {
+      "index": 5,
+      "text_match": false,
+      "comment_match": false,
+      "yune_text": null,
+      "typeduck_text": "柯",
+      "yune_comment": null,
+      "typeduck_comment": "\f\r1,柯,o1,1,0,,n,,surname,,,,,surname [Or],,,,nama keluarga (Or)"
+    }
+  ]
+}

@@ -10,6 +10,12 @@ Do not embed Yune directly inside the TSF DLL for the first dogfood. Do not crea
 
 Do not start real YuneHost or WebView2 product code until Phase 0A's interactive TSF blocker is reviewed and localized. The non-invasive IPC path is good, but the Notepad TSF path currently hangs/crashes while consuming and rendering Yune-backed candidate data.
 
+Phase 0C has partially localized the boundary: the active TypeDuck-Windows
+adapter and packaged Yune headers agree on the x64 `RimeCandidate` layout, but
+Yune's `ngohaig` candidate comments do not match the TypeDuck v1.1.2 rich
+comment payloads (`\f\r1,...`) that the existing UI parses for dictionary-panel
+data. The required verifier/PageHeap crash stack is still pending.
+
 ## Process Shape
 
 ```text
@@ -93,14 +99,15 @@ Current evidence supports this process model but does not clear it for implement
 - Yune package load and server IPC passed.
 - IME registration passed through the existing setup/deployer path.
 - Real Notepad TSF activation failed with a Notepad hang plus `TypeDuckServer.exe` crashes in `ntdll.dll` and `DWrite.dll`.
-- The next execution slice is boundary diagnosis: use PageHeap/Application Verifier, verify `RimeCandidate` layout consumption, and diff Yune candidate/comment bytes against the TypeDuck `librime` fork oracle before attributing the crash to old UI debt.
+- Phase 0C non-elevated evidence verifies `RimeCandidate` layout compatibility and finds a real Yune-vs-TypeDuck fork candidate-comment mismatch for `ngohaig`.
+- The next approval-gated execution slice is still PageHeap/Application Verifier crash capture plus Notepad TSF reproduction, then cleanup of verifier and IME registration state.
 
 ## Exit Criteria For This Model
 
 Proceed past Phase 0 only when:
 
 - the interactive TSF smoke proves the current frontend can type through Yune without crashing or hanging
-- the candidate struct/comment boundary is either fixed or explicitly ruled out as the crash cause
+- the candidate comment boundary is fixed or explicitly ruled out as the crash cause; the struct layout boundary is already compatible in Phase 0C evidence
 - the audit and repo decision are reviewed
 - a console/test harness can exercise the YuneHost contract without TSF
 - the host contract preserves deterministic behavior and ABI stability

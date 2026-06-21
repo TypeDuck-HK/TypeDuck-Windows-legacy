@@ -1,0 +1,380 @@
+{
+    "oracle":  {
+                   "engine":  "TypeDuck-HK/librime",
+                   "engine_tag":  "v1.1.2",
+                   "engine_commit":  "74cb52b78fb2411137a7643f6c8bc6517acfde69",
+                   "canonical_repository":  "https://github.com/TypeDuck-HK/librime",
+                   "release_url":  "https://github.com/TypeDuck-HK/librime/releases/tag/v1.1.2",
+                   "release_asset":  "rime-TypeDuck-v1.1.2-Windows-msvc-x64.7z",
+                   "dependency_asset":  "rime-deps-TypeDuck-v1.1.2-Windows-msvc-x64.7z",
+                   "plugin":  "TypeDuck-HK/rime-dictionary-lookup-filter",
+                   "plugin_commit":  "3e4605c4fae99f068df2edb85aaeab5a97752795",
+                   "schema":  "TypeDuck-HK/schema",
+                   "schema_commit":  "1bed1ae6a0ab48055f073774d7dfd152a171c548",
+                   "capture_date":  "2026-06-21",
+                   "capture_command":  "powershell -ExecutionPolicy Bypass -File scripts/capture-typeduck-jyutping.ps1 -Fixture Smoke",
+                   "host":  "Windows"
+               },
+    "schema":  "jyut6ping3_mobile",
+    "schemas":  [
+                    "jyut6ping3_mobile"
+                ],
+    "module_list":  [
+                        "default",
+                        "dictionary_lookup"
+                    ],
+    "scenarios":  [
+                      "smoke"
+                  ],
+    "capture":  {
+                    "schema_data":  "TypeDuck-HK/schema",
+                    "schema_data_commit":  "1bed1ae6a0ab48055f073774d7dfd152a171c548",
+                    "dictionary":  "jyut6ping3.dict.yaml",
+                    "source_row_policy":  "typeduck_v112_binary_smoke",
+                    "candidate_layout":  "TypeDuck v1.1.2 RimeCandidate includes quality before reserved",
+                    "option_delivery":  "deploy-time common.custom.yaml/default.custom.yaml variants; runtime set_option does not apply these schema __patch hooks",
+                    "modules":  [
+                                    "default",
+                                    "dictionary_lookup"
+                                ],
+                    "input_sequence":  [
+                                           "ngohaig"
+                                       ]
+                },
+    "cases":  [
+                  {
+                      "schema_id":  "jyut6ping3_mobile",
+                      "schema_name":  "粵語拼音",
+                      "input":  "ngohaig",
+                      "rime_get_input":  "ngohaig",
+                      "processed":  [
+                                        1,
+                                        1,
+                                        1,
+                                        1,
+                                        1,
+                                        1,
+                                        1
+                                    ],
+                      "is_composing":  true,
+                      "is_ascii_mode":  false,
+                      "preedit":  "ngo hai g",
+                      "commit_text_preview":  "我係個",
+                      "highlighted_candidate_index":  0,
+                      "page_size":  50,
+                      "page_no":  0,
+                      "is_last_page":  false,
+                      "selected_candidates":  [
+                                                  {
+                                                      "index":  0,
+                                                      "text":  "我係個",
+                                                      "comment":  "\f\r1,我係個,ngo5hai6go3,1,0,,,,composition,,,,,,,,,\r1,我係,ngo5hai6,1,0,,oth,ver,,,我是,,,I am,,,,\r1,個,go3,1,0,,mw,,,,,,個人，個案，個性,item of,(measure),,(measure),(satuan benda)",
+                                                      "quality":  0
+                                                  },
+                                                  {
+                                                      "index":  1,
+                                                      "text":  "我係",
+                                                      "comment":  "\f\r1,我係,ngo5hai6,1,0,,oth,ver,,,我是,,,I am,,,,",
+                                                      "quality":  -0.99980609998659253
+                                                  },
+                                                  {
+                                                      "index":  2,
+                                                      "text":  "我喺",
+                                                      "comment":  "\f\r1,我喺,ngo5hai2,1,0,,oth,ver,,,,,,I am at,,,,",
+                                                      "quality":  -0.99997943999997652
+                                                  },
+                                                  {
+                                                      "index":  3,
+                                                      "text":  "我",
+                                                      "comment":  "\f\r1,我,ngo5,1,0,,n,,,,,,,\"I, me\",میں,म हो,मैं,saya",
+                                                      "quality":  -0.95834520324082417
+                                                  },
+                                                  {
+                                                      "index":  4,
+                                                      "text":  "俄",
+                                                      "comment":  "\f\r1,俄,ngo4,1,0,,n,,,,,,,Russian,,,,rusia",
+                                                      "quality":  -0.998817709747997
+                                                  },
+                                                  {
+                                                      "index":  5,
+                                                      "text":  "柯",
+                                                      "comment":  "\f\r1,柯,o1,1,0,,n,,surname,,,,,surname [Or],,,,nama keluarga (Or)",
+                                                      "quality":  -0.99968915004730419
+                                                  },
+                                                  {
+                                                      "index":  6,
+                                                      "text":  "餓",
+                                                      "comment":  "\f\r1,餓,ngo6,1,0,,v,,,,,,,hungry,بھوکا,भोक,भूखे पेट,lapar",
+                                                      "quality":  -0.99971658002594432
+                                                  },
+                                                  {
+                                                      "index":  7,
+                                                      "text":  "屙",
+                                                      "comment":  "\f\r1,屙,o1,1,0,,v,ver,,,拉,,,excrete,,,,mengeluarkan",
+                                                      "quality":  -0.9998150100143367
+                                                  },
+                                                  {
+                                                      "index":  8,
+                                                      "text":  "娥",
+                                                      "comment":  "\f\r1,娥,ngo4,1,0,,morph,,,,,,嫦娥，娥眉皓齒，宮娥,嫦娥,,,,",
+                                                      "quality":  -0.99982286006237742
+                                                  },
+                                                  {
+                                                      "index":  9,
+                                                      "text":  "鵝",
+                                                      "comment":  "\f\r1,鵝,ngo4,1,0,,morph,,,,,,天鵝,goose,,,,angsa\r0,鵝,ngo2,2,1,,n,,,,,,,goose,,,,angsa",
+                                                      "quality":  -0.99983180002388827
+                                                  },
+                                                  {
+                                                      "index":  10,
+                                                      "text":  "鵝",
+                                                      "comment":  "\f\r1,鵝,ngo2,2,1,,n,,,,,,,goose,,,,angsa\r0,鵝,ngo4,1,0,,morph,,,,,,天鵝,goose,,,,angsa",
+                                                      "quality":  -0.99983180002388827
+                                                  },
+                                                  {
+                                                      "index":  11,
+                                                      "text":  "哦",
+                                                      "comment":  "\f\r1,哦,o2,2,0,,part,,,,,,,Eh?,,,,\r0,哦,o4,1,0,,part,,,,,,,Alright!,,,,",
+                                                      "quality":  -0.9998474099600706
+                                                  },
+                                                  {
+                                                      "index":  12,
+                                                      "text":  "哦",
+                                                      "comment":  "\f\r1,哦,o4,1,0,,part,,,,,,,Alright!,,,,\r0,哦,o2,2,0,,part,,,,,,,Eh?,,,,",
+                                                      "quality":  -0.9998474099600706
+                                                  },
+                                                  {
+                                                      "index":  13,
+                                                      "text":  "卧",
+                                                      "comment":  "\f\r1,卧,ngo6,1,0,,v n,,,,,,,lie down,,,,",
+                                                      "quality":  -0.999849880053332
+                                                  },
+                                                  {
+                                                      "index":  14,
+                                                      "text":  "阿",
+                                                      "comment":  "\f\r1,阿,o1,2,0,,x,,,,,,,,,,,\r0,阿,aa3,2,0,,oth,,,,,,,Ah-,آہ,आह,आह,a",
+                                                      "quality":  -0.9998999999872098
+                                                  },
+                                                  {
+                                                      "index":  15,
+                                                      "text":  "訛",
+                                                      "comment":  "\f\r1,訛,ngo4,1,0,,morph,,,,,,訛傳，訛詐,rumour; error,,,,",
+                                                      "quality":  -0.99995176999224744
+                                                  },
+                                                  {
+                                                      "index":  16,
+                                                      "text":  "蛾",
+                                                      "comment":  "\f\r1,蛾,ngo4,1,0,,n,,,,,,飛蛾,moth,,,,",
+                                                      "quality":  -0.99997120999348676
+                                                  },
+                                                  {
+                                                      "index":  17,
+                                                      "text":  "痾",
+                                                      "comment":  "\f\r1,痾,o1,1,0,,x,,,,,,,,,,,",
+                                                      "quality":  -0.99997254000066016
+                                                  },
+                                                  {
+                                                      "index":  18,
+                                                      "text":  "啊",
+                                                      "comment":  "\f\r1,啊,o3,5,0,lit,part,,,,,,,-,,,,\r0,啊,aa3,1,0,,part,,,,,,,(actually),,,,",
+                                                      "quality":  -0.9999899999990407
+                                                  },
+                                                  {
+                                                      "index":  19,
+                                                      "text":  "峨",
+                                                      "comment":  "\f\r1,峨,ngo4,1,0,,morph,,,,,,巍峨，嵯峨,lofty,,,,",
+                                                      "quality":  -0.9999925300011937
+                                                  },
+                                                  {
+                                                      "index":  20,
+                                                      "text":  "珂",
+                                                      "comment":  "\f\r1,珂,o1,1,0,,x,,,,,,可可,,,,,",
+                                                      "quality":  -0.99999397000130241
+                                                  },
+                                                  {
+                                                      "index":  21,
+                                                      "text":  "疴",
+                                                      "comment":  "\f\r1,疴,o1,1,0,,x,,,,,,,,,,,",
+                                                      "quality":  -0.999995459999513
+                                                  },
+                                                  {
+                                                      "index":  22,
+                                                      "text":  "軻",
+                                                      "comment":  "\f\r1,軻,o1,1,0,,morph,,,,,,荊軻,荊軻,,,,",
+                                                      "quality":  -0.99999567999971006
+                                                  },
+                                                  {
+                                                      "index":  23,
+                                                      "text":  "猗",
+                                                      "comment":  "\f\r1,猗,ngo5,2,0,,x,,,,,,,,,,,\r0,猗,ji1,1,0,,x,,,,,,,,,,,\r0,猗,ji2,2,0,,x,,,,,,,,,,,\r0,猗,o2,2,0,,x,,,,,,,,,,,",
+                                                      "quality":  -0.99999751000044734
+                                                  },
+                                                  {
+                                                      "index":  24,
+                                                      "text":  "猗",
+                                                      "comment":  "\f\r1,猗,o2,2,0,,x,,,,,,,,,,,\r0,猗,ji1,1,0,,x,,,,,,,,,,,\r0,猗,ji2,2,0,,x,,,,,,,,,,,\r0,猗,ngo5,2,0,,x,,,,,,,,,,,",
+                                                      "quality":  -0.99999751000044734
+                                                  },
+                                                  {
+                                                      "index":  25,
+                                                      "text":  "莪",
+                                                      "comment":  "\f\r1,莪,ngo4,1,0,,x,,,,,,,,,,,",
+                                                      "quality":  -0.99999923000008373
+                                                  },
+                                                  {
+                                                      "index":  26,
+                                                      "text":  "嚄",
+                                                      "comment":  "\f\r1,嚄,o2,2,0,,x,,,,,,嚄嚄聲,,,,,\r0,嚄,ho1,1,0,,x,,,,,,嚄嚄聲,,,,,\r0,嚄,waak6,2,0,,x,,,,,,嚄嚄聲,,,,,\r0,嚄,wok6,2,0,,x,,,,,,嚄嚄聲,,,,,",
+                                                      "quality":  -0.99999930999997511
+                                                  },
+                                                  {
+                                                      "index":  27,
+                                                      "text":  "婀",
+                                                      "comment":  "\f\r1,婀,o2,1,0,,morph,,,,,,婀娜多姿,,,,,",
+                                                      "quality":  -0.99999948000004135
+                                                  },
+                                                  {
+                                                      "index":  28,
+                                                      "text":  "峩",
+                                                      "comment":  "\f\r1,峩,ngo4,1,0,,,,rare,,,,,,,,,",
+                                                      "quality":  -0.99999987000001089
+                                                  },
+                                                  {
+                                                      "index":  29,
+                                                      "text":  "鋨",
+                                                      "comment":  "\f\r1,鋨,ngo4,1,0,,n,,chem,,,,,Osmium,,,,",
+                                                      "quality":  -0.99999987000001089
+                                                  },
+                                                  {
+                                                      "index":  30,
+                                                      "text":  "珴",
+                                                      "comment":  "\f\r1,珴,ngo4,1,0,,,,rare,,,,,,,,,",
+                                                      "quality":  -0.9999999599999998
+                                                  },
+                                                  {
+                                                      "index":  31,
+                                                      "text":  "臥",
+                                                      "comment":  "\f\r1,臥,ngo6,1,0,,,,,,,,,=卧,,,,",
+                                                      "quality":  -0.99999999
+                                                  },
+                                                  {
+                                                      "index":  32,
+                                                      "text":  "午安",
+                                                      "comment":  "\f\r1,午安,ng5on1,1,0,,oth,,,,,,,good afternoon,,,,",
+                                                      "quality":  -1
+                                                  },
+                                                  {
+                                                      "index":  33,
+                                                      "text":  "五",
+                                                      "comment":  "\f\r1,五,ng5,1,0,,n,,,,,,,five,پانچ,पाँच,पांच,lima",
+                                                      "quality":  -0.99442953023473513
+                                                  },
+                                                  {
+                                                      "index":  34,
+                                                      "text":  "午",
+                                                      "comment":  "\f\r1,午,ng5,1,0,,morph,,,,,,正午，午前，午後,noon,,,,",
+                                                      "quality":  -0.9977581590306428
+                                                  },
+                                                  {
+                                                      "index":  35,
+                                                      "text":  "誤",
+                                                      "comment":  "\f\r1,誤,ng6,1,0,,morph,,,,,,誤會，誤解,wrong,غلطی,त्रुटि,गलती,kesalahan",
+                                                      "quality":  -0.99832895949231659
+                                                  },
+                                                  {
+                                                      "index":  36,
+                                                      "text":  "吳",
+                                                      "comment":  "\f\r1,吳,ng4,1,0,,n,,surname,,,,,surname [Ng],,,,nama keluarga (Wu)",
+                                                      "quality":  -0.99888234000560017
+                                                  },
+                                                  {
+                                                      "index":  37,
+                                                      "text":  "伍",
+                                                      "comment":  "\f\r1,伍,ng5,1,0,,n,,surname,,,,,five; surname [Ng],,,,",
+                                                      "quality":  -0.99927286971538243
+                                                  },
+                                                  {
+                                                      "index":  38,
+                                                      "text":  "吾",
+                                                      "comment":  "\f\r1,吾,ng4,1,0,,n,,,,,,,I,,,,saya",
+                                                      "quality":  -0.99939652000848522
+                                                  },
+                                                  {
+                                                      "index":  39,
+                                                      "text":  "悟",
+                                                      "comment":  "\f\r1,悟,ng6,1,0,,v,,,,,,,apprehend; realize,,,,menyadari",
+                                                      "quality":  -0.99974094997105312
+                                                  },
+                                                  {
+                                                      "index":  40,
+                                                      "text":  "晤",
+                                                      "comment":  "\f\r1,晤,ng6,1,0,,morph,,,,,,會晤，晤面,meet with,,,,",
+                                                      "quality":  -0.99990322001451837
+                                                  },
+                                                  {
+                                                      "index":  41,
+                                                      "text":  "嗯",
+                                                      "comment":  "\f\r1,嗯,ng6,1,0,,oth,,,,,,,hum,,,,",
+                                                      "quality":  -0.99991117004148267
+                                                  },
+                                                  {
+                                                      "index":  42,
+                                                      "text":  "蜈",
+                                                      "comment":  "\f\r1,蜈,ng4,1,0,,x,,,,,,蜈蚣,蜈蚣: centepede,,,,",
+                                                      "quality":  -0.99997819000310562
+                                                  },
+                                                  {
+                                                      "index":  43,
+                                                      "text":  "捂",
+                                                      "comment":  "\f\r1,捂,ng6,1,0,,v,wri,,,,揞,,cover,,,,",
+                                                      "quality":  -0.9999914400013219
+                                                  },
+                                                  {
+                                                      "index":  44,
+                                                      "text":  "忤",
+                                                      "comment":  "\f\r1,忤,ng6,2,0,,x,,,,,,,,,,,\r0,忤,ng5,1,0,,x,,,,,,,,,,,",
+                                                      "quality":  -0.9999933300004783
+                                                  },
+                                                  {
+                                                      "index":  45,
+                                                      "text":  "忤",
+                                                      "comment":  "\f\r1,忤,ng5,1,0,,x,,,,,,,,,,,\r0,忤,ng6,2,0,,x,,,,,,,,,,,",
+                                                      "quality":  -0.9999933300004783
+                                                  },
+                                                  {
+                                                      "index":  46,
+                                                      "text":  "梧",
+                                                      "comment":  "\f\r1,梧,ng4,1,0,,morph,,,,,,梧桐,梧桐,,,,\r0,梧,ng6,2,0,,morph,,,,,,魁梧,魁梧: burly,,,,",
+                                                      "quality":  -0.9999953600003727
+                                                  },
+                                                  {
+                                                      "index":  47,
+                                                      "text":  "梧",
+                                                      "comment":  "\f\r1,梧,ng6,2,0,,morph,,,,,,魁梧,魁梧: burly,,,,\r0,梧,ng4,1,0,,morph,,,,,,梧桐,梧桐,,,,",
+                                                      "quality":  -0.9999953600003727
+                                                  },
+                                                  {
+                                                      "index":  48,
+                                                      "text":  "鼯",
+                                                      "comment":  "\f\r1,鼯,ng4,1,0,,x,,,,,,,,,,,",
+                                                      "quality":  -0.9999996600000044
+                                                  },
+                                                  {
+                                                      "index":  49,
+                                                      "text":  "寤",
+                                                      "comment":  "\f\r1,寤,ng6,1,0,,morph,,,,,,寤寐，寤寐以求,,,,,",
+                                                      "quality":  -0.99999983000000248
+                                                  }
+                                              ],
+                      "variant":  "smoke",
+                      "variant_schema":  "jyut6ping3_mobile",
+                      "patches":  [
+
+                                  ],
+                      "default_custom_mode":  "Keep"
+                  }
+              ],
+    "input_sequence":  [
+                           "ngohaig"
+                       ]
+}
