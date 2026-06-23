@@ -60,6 +60,7 @@ RimeWithWeaselHandler::RimeWithWeaselHandler(weasel::UI *ui)
 	: m_ui(ui)
 	, m_active_session(0)
 	, m_disabled(true)
+	, m_global_ascii_mode(false)
 	, _UpdateUICallback(NULL)
 {
 	_Setup();
@@ -131,6 +132,10 @@ void RimeWithWeaselHandler::Finalize()
 {
 	m_active_session = 0;
 	m_disabled = true;
+	{
+		std::lock_guard<std::mutex> lock(m_ascii_mutex);
+		m_sessions.clear();
+	}
 	LOG(INFO) << "Finalizing la rime.";
 	RimeFinalize();
 }
@@ -174,6 +179,13 @@ UINT RimeWithWeaselHandler::AddSession(LPWSTR buffer, EatLine eat)
 			// set inline_preedit option end
 		}
 	}
+	// 新視窗/程式建立 session 時,登記並立即採用全域中/英模式
+	// (在 RimeCreateSession 觸發的 InitializeOptions 之後執行,故會覆蓋任何 reset)
+	{
+		std::lock_guard<std::mutex> lock(m_ascii_mutex);
+		m_sessions.insert(session_id);
+		RimeSetOption(session_id, "ascii_mode", Bool(m_global_ascii_mode));
+	}
 	// show session's welcome message :-) if any
 	if (eat) {
 		_Respond(session_id, eat);
@@ -186,6 +198,10 @@ UINT RimeWithWeaselHandler::AddSession(LPWSTR buffer, EatLine eat)
 UINT RimeWithWeaselHandler::RemoveSession(UINT session_id)
 {
 	if (m_ui) m_ui->Hide();
+	{
+		std::lock_guard<std::mutex> lock(m_ascii_mutex);
+		m_sessions.erase(session_id);
+	}
 	if (m_disabled) return 0;
 	DLOG(INFO) << "Remove session: session_id = " << session_id;
 	// TODO: force committing? otherwise current composition would be lost
@@ -208,6 +224,8 @@ BOOL RimeWithWeaselHandler::ProcessKeyEvent(weasel::KeyEvent keyEvent, UINT sess
 		 << ", session_id = " << session_id;
 	if (m_disabled) return FALSE;
 	Bool handled = RimeProcessKey(session_id, keyEvent.keycode, expand_ibus_modifier(keyEvent.mask));
+	// 使用者在此視窗主動切換的中/英模式(含 Shift 切換)即時設為全域,並廣播到其他視窗
+	_SyncGlobalAsciiMode(session_id, !!RimeGetOption(session_id, "ascii_mode"));
 	_Respond(session_id, eat);
 	_UpdateUI(session_id);
 	m_active_session = session_id;
@@ -236,6 +254,11 @@ void RimeWithWeaselHandler::FocusIn(DWORD client_caps, UINT session_id)
 {
 	DLOG(INFO) << "Focus in: session_id = " << session_id << ", client_caps = " << client_caps;
 	if (m_disabled) return;
+	// 焦點切到此視窗時,套用全域中/英模式(讓模式跨視窗保持)
+	{
+		std::lock_guard<std::mutex> lock(m_ascii_mutex);
+		RimeSetOption(session_id, "ascii_mode", Bool(m_global_ascii_mode));
+	}
 	_UpdateUI(session_id);
 	m_active_session = session_id;
 }
@@ -372,9 +395,28 @@ void RimeWithWeaselHandler::EndMaintenance()
 	}
 }
 
+// 把新的中/英(ascii)模式設為全域,並立即廣播到所有存活的 session。
+// 讓任何視窗(含會頻繁重建 session 的 Electron 程式)都即時收斂到同一個中/英狀態,
+// 不必等到下次 FocusIn 才套用。source_session 已由呼叫端自行設定,故跳過。
+void RimeWithWeaselHandler::_SyncGlobalAsciiMode(UINT source_session, bool ascii_mode)
+{
+	std::lock_guard<std::mutex> lock(m_ascii_mutex);
+	if (m_global_ascii_mode == ascii_mode)
+		return;
+	m_global_ascii_mode = ascii_mode;
+	for (UINT sid : m_sessions)
+	{
+		if (sid != source_session)
+			RimeSetOption(sid, "ascii_mode", Bool(ascii_mode));
+	}
+}
+
 void RimeWithWeaselHandler::SetOption(UINT session_id, const std::string & opt, bool val)
 {
 	RimeSetOption(session_id, opt.c_str(), val);
+	// 工具列/選單切換中/英模式時,同步並廣播全域模式到所有視窗
+	if (opt == "ascii_mode")
+		_SyncGlobalAsciiMode(session_id, val);
 }
 
 void RimeWithWeaselHandler::OnUpdateUI(std::function<void()> const &cb)

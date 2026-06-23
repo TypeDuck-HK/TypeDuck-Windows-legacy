@@ -224,9 +224,10 @@ HRESULT WeaselTSF::_HandleCompartment(REFGUID guidCompartment)
 	if (IsEqualGUID(guidCompartment, GUID_COMPARTMENT_KEYBOARD_OPENCLOSE))
 	{
 		BOOL isOpen = _IsKeyboardOpen();
-		if (isOpen) {
-			m_client.TrayCommand(ID_WEASELTRAY_DISABLE_ASCII);
-		}
+		// 不再於「鍵盤開啟」時強制切回中文(DISABLE_ASCII)。
+		// 原本這行會在每次焦點切換/開鍵盤時把 ascii_mode 打回中文,
+		// 導致切視窗無法保留中/英模式。移除後改由 server 端的全域同步決定模式。
+		// (原碼: if (isOpen) m_client.TrayCommand(ID_WEASELTRAY_DISABLE_ASCII);)
 		_EnableLanguageBar(isOpen);
 	}
 	return S_OK;

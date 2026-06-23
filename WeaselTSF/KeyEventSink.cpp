@@ -6,7 +6,16 @@
 void WeaselTSF::_ProcessKeyEvent(WPARAM wParam, LPARAM lParam, BOOL *pfEaten)
 {
 	if (!_IsKeyboardOpen())
-		return;
+	{
+		// 密碼欄、唯讀等停用情境不強制開啟,維持系統預設行為
+		if (_IsKeyboardDisabled())
+			return;
+		// 宿主(Chromium/Windows Terminal 等)可能把本執行緒的鍵盤 compartment
+		// 留在關閉狀態,使按鍵(含 Shift 切換)完全進不了 Rime,整個 app 卡在英文。
+		// 在使用者實際按鍵時重新開啟,讓本次按鍵進入 Rime;
+		// 中/英統一由 server 端全域模式決定,達成跨視窗一致。
+		_SetKeyboardOpen(TRUE);
+	}
 
 	_EnsureServerConnected();
 	weasel::KeyEvent ke;
