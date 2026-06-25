@@ -1,0 +1,35 @@
+﻿# AppVerifier Server Hang Stack Excerpt
+
+Source: target\p2-win-phase0c-boundary\interactive\live-stack-TypeDuckServer-29952.txt.
+
+Verifier modules loaded:
+1: modules:
+2:   00007FF6710A0000 C:\Users\laubonghaudoi\Documents\GitHub\TypeDuck-Windows\output\TypeDuckServer.exe
+3:   00007FFA23A60000 C:\Windows\SYSTEM32\ntdll.dll
+4:   00007FF9FCED0000 C:\Windows\System32\verifier.dll
+5:   00007FFA1BAE0000 C:\Windows\SYSTEM32\vrfcore.dll
+6:   00007FF9FCE50000 C:\Windows\SYSTEM32\vfbasics.dll
+7:   00007FFA22F40000 C:\Windows\System32\KERNEL32.DLL
+8:   00007FFA20FE0000 C:\Windows\System32\KERNELBASE.dll
+
+Server thread under verifier:
+259:   thread 29940 suspend_count_before=0 rip=00007FFA23BC0B34 rsp=00000054DF3FAAD8 rbp=0000000000000016
+260:     00007FFA23BC0B34 ntdll!ZwQueryEvent+0x14
+261:     00007FF9FCED6412 verifier!VerifierSetFaultInjectionProbability+0x4192
+262:     00007FF9FCED6023 verifier!VerifierSetFaultInjectionProbability+0x3da3
+263:     00007FF9FCED2655 verifier!VerifierSetFaultInjectionProbability+0x3d5
+264:     00007FFA23A6303B ntdll!RtlGetUserInfoHeap+0xa3b
+265:     00007FFA23B75A9F ntdll!RtlSetExtendedFeaturesMask+0x1ef
+266:     00007FFA23A914A1 ntdll!RtlCreateUnicodeString+0x721
+267:     00007FFA23A7AA4C ntdll!RtlAllocateHeap+0xabc
+268:     00007FFA1BAED411 vrfcore!VerifierSuspendFaultInjection+0xb1
+269:     00007FF9FCE647FA vfbasics+0x147fa
+270:     00007FF9DB6B3AE6 rime!rime_levers_get_api+0x7f256
+271:     00007FF9DB6B60A8 rime!rime_levers_get_api+0x81818
+272:     00007FF9DB68CEFD rime!rime_levers_get_api+0x5866d
+273:     00007FF9DB598B81 rime!RimeSelectSchema+0x1d0c1
+274:     00007FF9DB5810D8 rime!RimeSelectSchema+0x5618
+275:     00007FF9DB577850 rime!RimeCreateSession+0x1e0
+276:     00007FF6710D9B53 TypeDuckServer!boost::archive::codecvt_null<wchar_t>::~codecvt_null<wchar_t>+0x28df3
+
+Interpretation: the Yune-backed server is stopped under AppVerifier heap instrumentation while creating a Rime session, before a candidate array/comment payload is consumed by WeaselUI.

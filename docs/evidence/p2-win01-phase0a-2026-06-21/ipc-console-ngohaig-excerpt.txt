@@ -1,0 +1,26 @@
+Source: C:\Users\laubonghaudoi\Documents\GitHub\yune\target\p2-win-phase0a-smoke\current-build-ipc-ready\ipc-console-ngohaig.txt
+
+Key lines from the successful non-invasive IPC smoke:
+
+server replies: 1
+get response data: 1
+action=config,ctx,status
+status.ascii_mode=0
+status.composing=1
+status.disabled=0
+status.schema_id=jyut6ping3
+ctx.preedit=ngohaig
+ctx.preedit.cursor=0,7
+
+Candidate payload excerpt:
+
+ngo5hai6go3
+ngo5hai6
+ngo5hai6mai6
+ngo5hai2
+go3
+
+Exit summary:
+
+console_exit=0
+stop_exit=0

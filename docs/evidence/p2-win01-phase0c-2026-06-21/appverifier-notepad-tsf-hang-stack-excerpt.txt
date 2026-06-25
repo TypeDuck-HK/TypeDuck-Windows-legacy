@@ -1,0 +1,39 @@
+﻿# AppVerifier Notepad TSF Hang Stack Excerpt
+
+Source: target\p2-win-phase0c-boundary\interactive\notepad-tsf-smoke-verifier-final.txt and live-stack-Notepad-21000.txt.
+
+Smoke log:
+started=2026-06-21T15:53:31.4754890-07:00
+attempt=fresh TypeDuckServer under AppVerifier, ITfInputProcessorProfileMgr session activation, fresh Notepad file, type ngohaig
+server_pid=29952
+server_alive_after_8s=True
+CoInitializeEx=0x00000000
+CoCreateInstance(ITfInputProcessorProfileMgr)=0x00000000
+ActivateProfile(flags=0x20000004)=0x00000000
+GetActiveProfile=0x00000000 type=1 langid=0x0c04 hkl=0x0000000000000000 flags=0x00000003
+notepad_start_pid=9592
+notepad_target_pid=21000
+notepad_title=Notepad
+notepad_hwnd=1901250
+
+Loaded TypeDuck TSF module:
+112:   00007FFA201F0000 C:\Windows\SYSTEM32\CRYPTBASE.DLL
+113:   00007FF9E0400000 C:\Program Files\WindowsApps\Microsoft.WindowsAppRuntime.1.7_7000.785.2325.0_x64__8wekyb3d8bbwe\Microsoft.DirectManipulation.dll
+114:   00007FFA06920000 C:\Windows\system32\TypeDuck.dll
+115:   00007FFA1FCE0000 C:\Windows\SYSTEM32\SspiCli.dll
+116:   00007FFA1A7E0000 C:\Windows\SYSTEM32\XmlLite.dll
+
+Blocked Notepad thread:
+580:     00007FFA22F6E957 KERNEL32!BaseThreadInitThunk+0x17
+581:     00007FFA23AE7C1C ntdll!RtlUserThreadStart+0x2c
+582:   thread 13900 suspend_count_before=0 rip=00007FFA23BC0134 rsp=000000EA912FE0C8 rbp=000000EA912FE249
+583:     00007FFA23BC0134 ntdll!ZwReadFile+0x14
+584:     00007FFA21002F6D KERNELBASE!ReadFile+0x8d
+585:     00007FFA0692BB2B TypeDuck!weasel::ClientImpl::_SendMessage+0x5b
+586:     00007FFA0692AED6 TypeDuck!WeaselTSF::_EnsureServerConnected+0x1c6
+587:     00007FFA0692AC4B TypeDuck!WeaselTSF::ActivateEx+0x20b
+588:     00007FFA23268EC1 MSCTF!TF_WaitForInitialized+0x241
+589:     00007FFA23279F83 MSCTF!SetInputScopes+0x373
+590:     00007FFA2321C6A2 MSCTF!HasDeferredInputForCoreDispatcher+0x5902
+
+Interpretation: Notepad is blocked inside the TypeDuck TSF DLL during ActivateEx while reading from the IPC pipe. This is before any candidate-list rendering stack is visible in the Notepad process.

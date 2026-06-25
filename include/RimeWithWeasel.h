@@ -2,6 +2,8 @@
 #include <WeaselIPC.h>
 #include <WeaselUI.h>
 #include <map>
+#include <set>
+#include <mutex>
 #include <string>
 
 #include <rime_api.h>
@@ -45,10 +47,16 @@ private:
 
 	bool _IsSessionTSF(UINT session_id);
 
+	// 將新的中/英(ascii)模式設為全域,並即時廣播到所有存活的 session
+	void _SyncGlobalAsciiMode(UINT source_session, bool ascii_mode);
+
 	AppOptionsByAppName m_app_options;
 	weasel::UI* m_ui;  // reference
 	UINT m_active_session;
 	bool m_disabled;
+	bool m_global_ascii_mode;   // 全域中/英模式,跨視窗同步(僅執行期間)
+	std::set<UINT> m_sessions;  // 所有存活的 session,用於即時廣播中/英模式
+	std::mutex m_ascii_mutex;   // 保護 m_global_ascii_mode 與 m_sessions(多執行緒 pipe)
 	std::string m_last_schema_id;
 	weasel::UIStyle m_base_style;
 #ifdef USE_THEME_DARK

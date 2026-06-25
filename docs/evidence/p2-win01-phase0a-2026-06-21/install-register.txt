@@ -1,0 +1,38 @@
+setup_exit=0
+deploy_exit=0
+install_dir=C:\Users\laubonghaudoi\Documents\GitHub\yune\target\p2-win-phase0a-smoke\20260621-140757-current-build\output
+
+
+FullName      : C:\Users\laubonghaudoi\Documents\GitHub\yune\target\p2-win-phase0a-smoke\20260621-140757-current-build\
+                output\typeduckt.dll
+Length        : 1177088
+LastWriteTime : 2026/6/21 14:19:53
+
+FullName      : C:\Users\laubonghaudoi\Documents\GitHub\yune\target\p2-win-phase0a-smoke\20260621-140757-current-build\
+                output\typeduckt.ime
+Length        : 518144
+LastWriteTime : 2026/6/21 14:19:54
+
+FullName      : C:\Users\laubonghaudoi\Documents\GitHub\yune\target\p2-win-phase0a-smoke\20260621-140757-current-build\
+                output\typeducktx64.dll
+Length        : 1344000
+LastWriteTime : 2026/6/21 14:01:50
+
+FullName      : C:\Users\laubonghaudoi\Documents\GitHub\yune\target\p2-win-phase0a-smoke\20260621-140757-current-build\
+                output\typeducktx64.ime
+Length        : 640512
+LastWriteTime : 2026/6/21 14:01:52
+
+FullName      : C:\Users\laubonghaudoi\Documents\GitHub\yune\target\p2-win-phase0a-smoke\20260621-140757-current-build\
+                output\TypeDuckServer.exe
+Length        : 1712128
+LastWriteTime : 2026/6/21 14:04:43
+
+FullName      : C:\Users\laubonghaudoi\Documents\GitHub\yune\target\p2-win-phase0a-smoke\20260621-140757-current-build\
+                output\rime.dll
+Length        : 4213760
+LastWriteTime : 2026/6/21 14:00:28
+
+
+
+

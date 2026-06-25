@@ -1,0 +1,27 @@
+# Phase 0C Cleanup Status
+
+Captured: 2026-06-21.
+
+Cleanup completed:
+
+- No active TypeDuckServer.exe, TestTypeDuckIPC.exe, or Notepad smoke process
+  remained after cleanup.
+- HKCU WER LocalDumps key for TypeDuckServer.exe was removed.
+- User input list was restored to en-US with input tip 0409:00000409 and no
+  TypeDuck tip.
+- Application Verifier was disabled for TypeDuckServer.exe. `VerifierDlls` and
+  `GlobalFlag` are absent; Windows left an empty
+  `Image File Execution Options\TypeDuckServer.exe` key.
+- Machine CTF TIP `{707A7206-99E0-474B-9281-15E9BF908EDC}` is absent.
+- Keyboard layouts `E0200C04` and `E0210C04` are absent.
+- `C:\Windows\System32\TypeDuck.dll`,
+  `C:\Windows\System32\TypeDuck.ime`,
+  `C:\Windows\SysWOW64\TypeDuck.dll`, and
+  `C:\Windows\SysWOW64\TypeDuck.ime` are absent.
+
+Reboot-pending leftover:
+
+- `C:\Windows\System32\TypeDuck.dll.old.0` remains present and appears twice in
+  `PendingFileRenameOperations`. This was already the reboot-pending leftover
+  shape from the setup/uninstall path. It is not registered as an active TIP,
+  keyboard layout, IME file, or running process.
